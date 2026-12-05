@@ -11,7 +11,7 @@ Salvage is a Bangla app and SMS service. It sells surplus and near-expiry food t
 | Goal | UN SDG 12.3: cut food loss and waste |
 | Team | 404_hunger (Team ID AM26-0365) |
 | Institution | BRAC University |
-| Stage | Idea only. No prototype, data or partners yet |
+| Stage | Clickable frontend prototype. No backend, real data or partners yet |
 
 ## What is in this folder
 
@@ -21,7 +21,7 @@ Salvage is a Bangla app and SMS service. It sells surplus and near-expiry food t
 | `Salvage_404_hunger_AM26-0365.pdf` | The same deck as a PDF, for submission. |
 | `slide-plan.md` | The working plan: all data and sources, feature details, edge cases, security risks and open questions. |
 | `README.md` | This file. |
-| `docs/` | The clickable frontend prototype, served by GitHub Pages. No backend: data lives in the browser's localStorage. `logic.js` holds pricing, SMS parsing and matching; `app.js` + `i18n.js` run the phone app; `site.css` and `app.css` are built CSS. |
+| `docs/` | The clickable frontend prototype, served by GitHub Pages. No backend: data lives in the browser's localStorage. `logic.js` holds pricing, SMS parsing and matching; `app.js` + `i18n.js` run the phone app; `site.css` and `app.css` are built CSS. `assets/` holds WebP photos. |
 | `styles/` | Tailwind CSS + daisyUI sources for `docs/site.css` and `docs/app.css`. After changing classes, run `npm install` once, then `npm run build`, and commit the built CSS. |
 | `tests/logic.test.mjs` | Self-check for the pricing ladder, SMS parser and matching. Run `npm test`. |
 
@@ -31,6 +31,15 @@ Salvage is a Bangla app and SMS service. It sells surplus and near-expiry food t
 - App: https://ironman-blip.github.io/Salvage/app.html
 
 Pick a role (farmer, superstore, processor, restaurant, food bank), list food by form or simulated SMS, use the demo clock to move time forward, accept as a buyer, confirm the handover code and see the impact page. English and Bangla. SMS, voice, payments and buyers are simulated.
+
+Run locally:
+
+```sh
+npm install        # once
+npm run build      # rebuild docs/site.css and docs/app.css after class changes
+npm test           # pricing, SMS parser and matching self-check
+python3 -m http.server -d docs   # then open http://localhost:8000
+```
 
 ## The problem
 
