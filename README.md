@@ -21,8 +21,9 @@ Salvage is a Bangla app and SMS service. It sells surplus and near-expiry food t
 | `Salvage_404_hunger_AM26-0365.pdf` | The same deck as a PDF, for submission. |
 | `slide-plan.md` | The working plan: all data and sources, feature details, edge cases, security risks and open questions. |
 | `README.md` | This file. |
-| `docs/` | The clickable frontend prototype (landing page + phone app). No backend: data lives in the browser's localStorage. Served by GitHub Pages. |
-| `tests/logic.test.mjs` | Self-check for the pricing ladder, SMS parser and matching. Run `node tests/logic.test.mjs`. |
+| `docs/` | The clickable frontend prototype, served by GitHub Pages. No backend: data lives in the browser's localStorage. `logic.js` holds pricing, SMS parsing and matching; `app.js` + `i18n.js` run the phone app; `site.css` and `app.css` are built CSS. |
+| `styles/` | Tailwind CSS + daisyUI sources for `docs/site.css` and `docs/app.css`. After changing classes, run `npm install` once, then `npm run build`, and commit the built CSS. |
+| `tests/logic.test.mjs` | Self-check for the pricing ladder, SMS parser and matching. Run `npm test`. |
 
 ## Live prototype
 

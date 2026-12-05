@@ -1,0 +1,20 @@
+/* Landing page. Built to docs/site.css by `npm run build`. */
+@import "tailwindcss" source(none);
+@source "../docs/index.html";
+
+@theme {
+  --color-tomato: #ff6b3d;
+  --color-surface: #ff8a63;
+  --color-ink: #0a0a0a;
+  --color-muted: #4a1404;
+  --color-lime: #def915;
+  --font-sans: 'Archivo', 'Hind Siliguri', system-ui, sans-serif;
+  --font-bn: 'Hind Siliguri', 'Archivo', system-ui, sans-serif;
+  --text-small: clamp(0.875rem, 0.84rem + 0.1vw, 0.9375rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --spacing-m: clamp(16px, 2.2vw, 32px);
+}
+
+/* Hidden only while JS is on, until Motion plays the entrance. */
+@custom-variant js (&:where(.js *));

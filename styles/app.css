@@ -1,0 +1,20 @@
+/* App prototype. Built to docs/app.css by `npm run build`. */
+@import "tailwindcss" source(none);
+@source "../docs/app.html";
+@source "../docs/app.js";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+@theme {
+  --color-tomato: #ff6b3d;
+  --color-ink: #0a0a0a;
+  --color-lime: #def915;
+  --color-paper: #fff8f4;
+  --color-soft: #f3e9e3;
+  --color-line: #e5d8d0;
+  --color-muted: #5b4a42;
+  --color-bad: #b3261e;
+  --font-sans: 'Archivo', 'Hind Siliguri', system-ui, sans-serif;
+  --font-bn: 'Hind Siliguri', 'Archivo', system-ui, sans-serif;
+}
