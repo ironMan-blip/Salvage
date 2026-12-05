@@ -1,0 +1,14 @@
+{
+  "name": "salvage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i styles/site.css -o docs/site.css --minify && tailwindcss -i styles/app.css -o docs/app.css --minify",
+    "test": "node tests/logic.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

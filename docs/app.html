@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="h-full bg-tomato font-sans [&[lang=bn]]:font-bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Salvage app — prototype</title>
+<meta name="description" content="Clickable prototype of the Salvage app: list surplus food, watch the price fall with time, match a buyer, confirm the handover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link href="app.css" rel="stylesheet">
+</head>
+<body class="m-0 h-full bg-tomato text-base leading-[1.45] text-ink">
+<div class="grid min-h-full grid-cols-[1fr_minmax(0,440px)_1fr] max-[900px]:block">
+  <div class="max-w-90 self-center justify-self-end p-8 max-[900px]:hidden">
+    <h1 class="mb-4 text-5xl leading-[0.95] font-extrabold uppercase font-stretch-extra-condensed">Salvage app prototype</h1>
+    <p class="mb-3">This is the phone app, shown at phone width. Pick a role, then use the demo clock to move time forward and watch the price fall down the rescue ladder.</p>
+    <p class="mb-3">Everything runs in your browser and is saved only on this device. No real SMS, payments or accounts.</p>
+    <p><a class="link" href="index.html">Back to the landing page</a></p>
+  </div>
+  <div class="relative flex min-h-svh flex-col bg-paper">
+    <div class="sticky top-0 z-5 bg-ink text-white">
+      <header class="flex items-center gap-2 px-4 py-3 pt-[max(12px,env(safe-area-inset-top))]">
+        <a class="text-2xl font-extrabold tracking-[0.01em] uppercase font-stretch-extra-condensed" href="#/">Salvage</a>
+        <span class="flex-1"></span>
+        <button class="btn btn-sm rounded-full border-0 bg-white/12 font-semibold text-white shadow-none hover:bg-white/20" id="langBtn" type="button"></button>
+        <a class="btn btn-sm rounded-full border-0 bg-white/12 font-semibold text-white shadow-none hover:bg-white/20" href="#/" id="roleBtn"></a>
+      </header>
+      <div class="flex items-center gap-2 bg-white/6 px-4 py-2 text-sm" id="clock" hidden></div>
+    </div>
+    <main id="main" tabindex="-1" class="flex-1 px-4 pt-6 pb-32 outline-none"></main>
+    <nav class="dock dock-md fixed left-1/2 z-6 w-[min(100%,440px)] -translate-x-1/2 bg-ink text-white/60" id="tabs" hidden aria-label="App"></nav>
+  </div>
+</div>
+<div class="toast toast-center bottom-20 z-9 w-[min(400px,calc(100%-32px))]" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
