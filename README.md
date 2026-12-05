@@ -69,6 +69,96 @@ So SMS listing and mobile payment can reach almost everyone, even people with ba
 - Payment is released only after the buyer accepts the food.
 - Food past its "use by" date is never sold or donated.
 
+## Class diagram
+
+A simple plan of the main parts of Salvage and how they connect. (GitHub draws it from the Mermaid code.)
+
+```mermaid
+classDiagram
+    class User {
+        phone
+        name
+        area
+        verified
+        rating
+    }
+    class Seller {
+        type: farmer | wholesaler | superstore | distributor
+        listFood()
+    }
+    class Buyer {
+        type: processor | restaurant | discount shop
+        acceptAlert()
+        acceptFood()
+        rejectFood()
+    }
+    class Receiver {
+        type: food bank | NGO
+        ngoChecked
+    }
+    class Listing {
+        food
+        kilos
+        grade
+        useByDate
+        channel: app | SMS | voice
+        photo
+        status
+    }
+    class Pricing {
+        fullPrice
+        currentPrice
+        ladderStep: full | markdown | processor | restaurant | food bank | feed/compost
+        markDown()
+        moveDownLadder()
+    }
+    class Match {
+        distance
+        hoursLeft
+        findNearestBuyer()
+        sendAlert()
+    }
+    class Pickup {
+        sharedVan
+        cooledRoute
+        route
+        planRoute()
+    }
+    class Handover {
+        code
+        photo
+        confirmedByBoth
+    }
+    class Payment {
+        method: bKash | Nagad
+        amount
+        fee
+        confirmedByService
+        release()
+    }
+    class ImpactRecord {
+        kilosSaved
+        co2Saved
+        soldBeforeExpiry
+        hoursToPickup
+        esgReport()
+    }
+
+    User <|-- Seller
+    User <|-- Buyer
+    User <|-- Receiver
+    Seller "1" --> "*" Listing : lists
+    Listing "1" --> "1" Pricing : price falls with time
+    Listing "1" --> "0..1" Match : matched by
+    Match --> Buyer : alerts
+    Match --> Receiver : alerts (donation)
+    Pickup "1" --> "*" Listing : collects from many sellers
+    Pickup "1" --> "*" Handover : at each stop
+    Handover --> Payment : buyer accepts, then pay
+    Payment --> Seller : pays
+    Handover --> ImpactRecord : records kilos saved
+```
+
 ## What already exists, and what is new
 
 | Who | What they do | What is missing |
