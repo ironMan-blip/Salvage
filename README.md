@@ -253,7 +253,7 @@ See `slide-plan.md` for the full list of edge cases and security fixes.
 
 ## Sources
 
-Every number comes from a source dated December 2023 or later. The full list with links is in `slide-plan.md`; each slide cites its sources in a footnote.
+Every number comes from a source dated December 2023 or later. The full list with links is on the last slide of the deck and in `slide-plan.md`.
 
 1. World Bank, FAO & CPD: Bangladesh Food Loss and Waste Diagnostic (Financial Express, 30 Sep 2025)
 2. BARC: World Food Day 2024 seminar (BSS, 16 Oct 2024)

@@ -105,6 +105,13 @@
   .quad ul, .card ul { list-style: none; }
   .quad li, .card li { font-size: 14px; line-height: 1.5; padding-left: 14px; position: relative; margin-bottom: 4px; color: var(--body); }
   .quad li::before, .card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--green); border-radius: 50%; }
+  .q4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .q4 .card { padding: 14px 16px; }
+  .q4 li { font-size: 12.5px; margin-bottom: 2px; }
+  .q4 li::before { top: 8px; }
+  .tl.sm > div { padding-top: 10px; }
+  .tl.sm p { font-size: 13px; line-height: 1.45; }
+  .cols.sm p { font-size: 13px; line-height: 1.45; }
   .quad li b, .card li b { color: var(--ink); font-weight: 600; }
 </style>
 </head>
@@ -219,34 +226,45 @@
   <div class="foot"><div class="refs">Salvage · Team 404_hunger</div><div class="pg">04 / 07</div></div>
 </section>
 
-<!-- 05 Channels, revenue, cost, key metrics -->
-<section class="slide">
-  <div class="label"><b>04</b> &nbsp;Channels · Revenue streams · Cost structure · Key metrics</div>
-  <h2>How Salvage reaches users, <em>earns, and proves impact.</em></h2>
-  <div class="content" style="margin-top: 28px;">
-    <div class="quad">
+<!-- 05 Business model, market, roadmap & team -->
+<section class="slide" style="padding-top: 44px;">
+  <div class="label"><b>04</b> &nbsp;Channels · Revenue · Cost · Key metrics · Market · Roadmap · Team</div>
+  <h2 style="font-size: 32px;">A large market with no surplus channel. <em>Built for Tk 0.</em></h2>
+  <div class="content" style="margin-top: 20px;">
+    <div class="quad q4">
       <div class="card"><h3>Channels</h3><ul>
-        <li>Farmer co-ops and agri-extension offices</li>
-        <li>Field agents and aratdars who list for farmers by SMS</li>
-        <li>Direct sales to superstore chains</li>
-        <li>Partnerships with processors and food banks</li></ul></div>
+        <li>Farmer co-ops, agri-extension</li><li>Field agents and aratdars listing by SMS</li><li>Superstore chains, direct</li><li>Processors and food banks</li></ul></div>
       <div class="card"><h3>Revenue streams</h3><ul>
-        <li><b>Commission</b> on each sale</li>
-        <li><b>Monthly plan</b> for shops: pricing and buyer alerts</li>
-        <li><b>Pickup fee</b> on shared routes</li>
-        <li><b>Impact (ESG) reports</b> for FMCG brands</li></ul></div>
+        <li><b>Commission</b> per sale</li><li><b>Monthly plan</b> for shops</li><li><b>Pickup fee</b> on shared routes</li><li><b>ESG reports</b> for FMCG brands</li></ul></div>
       <div class="card"><h3>Cost structure</h3><ul>
-        <li><b>MVP: Tk 0</b> — free and open-source tools only (Next.js, Supabase free plan, OpenStreetMap, OR-Tools)</li>
-        <li><b>Pilot:</b> SMS gateway, bKash / Nagad fees, pickup vans, field agents</li>
-        <li>Pilot costs paid from revenue and grants</li></ul></div>
+        <li><b>MVP: Tk 0</b>, free and open-source tools</li><li><b>Pilot:</b> SMS, bKash / Nagad fees, vans, field agents</li><li>Paid from revenue and grants</li></ul></div>
       <div class="card"><h3>Key metrics</h3><ul>
-        <li><b>Kg rescued</b> — only food a buyer accepted, so nothing is counted twice</li>
-        <li>% sold before expiry</li>
-        <li>Hours from listing to pickup</li>
-        <li>Tk recovered per seller · repeat sellers and buyers</li></ul></div>
+        <li><b>Kg rescued</b> (buyer-accepted only)</li><li>% sold before expiry</li><li>Hours from listing to pickup</li><li>Tk recovered per seller</li></ul></div>
+    </div>
+    <div style="margin-top: 22px;"><div class="cols sm" style="grid-template-columns: 1.25fr 1fr 1fr;">
+      <div class="col"><div class="stat" style="font-size:30px; margin-bottom:6px;">Tk 80,000 cr+</div><p>FMCG and retail market, growing 10–12% a year. Organised retail is only 4–5% of it.<sup>7</sup></p></div>
+      <div class="col"><div class="stat" style="font-size:30px; margin-bottom:6px;">$2.4 bn</div><p>lost each year as 20–44% of fruits and vegetables are wasted.<sup>10</sup></p></div>
+      <div class="col"><div class="stat" style="font-size:30px; margin-bottom:6px;">13.2%</div><p>of the world's food is lost between harvest and retail. SDG 12.3 targets this by 2030.<sup>11</sup></p></div>
+    </div></div>
+    <div style="margin-top: 20px;"><div class="tl sm" style="margin-top: 36px;">
+      <div><div class="when">Now · Hackathon</div><h3>Build the MVP</h3><p>Web app, simulated SMS listing, shelf-life pricing, matching and an impact dashboard — on free and open-source tools.</p></div>
+      <div class="later"><div class="when">Months 1–4</div><h3>Pilot</h3><p>One Dhaka-area district with a superstore, processors, a food bank and local farmers. Real SMS and bKash.</p></div>
+      <div class="later"><div class="when">Months 5–12</div><h3>Scale</h3><p>More districts, shared cold-box routes, shop subscriptions and impact reports for FMCG brands.</p></div>
+    </div></div>
+    <div style="margin-top: 16px;">
+      <div class="label" style="margin-bottom: 0;">Team 404_hunger · BRAC University</div>
+      <div class="team" style="margin-top: 10px;">
+        <div style="padding:10px 20px 0 0"><b>Mashrafi Mahmud Rafi</b><span>Team Leader · CSE</span></div>
+        <div style="padding:10px 20px 0 0"><b>Suhala Nagari</b><span>CS</span></div>
+        <div style="padding:10px 20px 0 0"><b>Himadri Shikhor Mondal</b><span>CS</span></div>
+        <div style="padding:10px 20px 0 0"><b>Rida Nawar</b><span>CSE</span></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><div class="refs">Fee rates are set during the pilot</div><div class="pg">05 / 07</div></div>
+  <div class="foot">
+    <div class="refs"><span>7</span> Industry estimates, <a href="https://www.tbsnews.net/node/1438701">TBS, 14 May 2026</a> &nbsp; <span>10</span> LixCap, Cold Chain Investment Conference 2024, <a href="https://www.tbsnews.net/bangladesh/bangladesh-faces-24b-annual-post-harvest-losses-lixcap-800682">TBS, 28 Feb 2024</a> &nbsp; <span>11</span> <a href="https://www.fao.org/newsroom/detail/targeted-investments-to-combat-food-loss-and-waste-and-generate-triple-wins/en">FAO, 29 Sep 2025</a></div>
+    <div class="pg">05 / 07</div>
+  </div>
 </section>
 
 <!-- 06 Lean Canvas -->
@@ -280,38 +298,29 @@
         <p>Commission per sale · monthly plan for shops · pickup fee · impact (ESG) reports for FMCG brands</p></div>
     </div>
   </div>
-  <div class="foot"><div class="refs">Each block is explained on slides 02–05 · figures cited there</div><div class="pg">06 / 07</div></div>
+  <div class="foot"><div class="refs">Each block is explained on slides 02–05 · full source list on slide 07</div><div class="pg">06 / 07</div></div>
 </section>
 
-<!-- 07 Market, roadmap & team -->
+<!-- 07 References -->
 <section class="slide">
-  <div class="label"><b>06</b> &nbsp;Market, roadmap &amp; team</div>
-  <h2>A large market with no surplus channel. <em>Built for Tk 0, tested in one district first.</em></h2>
-  <div class="content" style="margin-top: 30px;">
-    <div class="cols" style="grid-template-columns: 1.25fr 1fr 1fr;">
-      <div class="col"><div class="stat" style="font-size:44px;">Tk 80,000 cr+</div><p>FMCG and retail market, growing 10–12% a year. Organised retail is only 4–5% of it.<sup>7</sup></p></div>
-      <div class="col"><div class="stat" style="font-size:44px;">$2.4 bn</div><p>lost each year as 20–44% of fruits and vegetables are wasted.<sup>10</sup></p></div>
-      <div class="col"><div class="stat" style="font-size:44px;">13.2%</div><p>of the world's food is lost between harvest and retail. SDG 12.3 targets this by 2030.<sup>11</sup></p></div>
-    </div>
-    <div class="tl" style="margin-top: 36px;">
-      <div><div class="when">Now · Hackathon</div><h3>Build the MVP</h3><p>Web app, simulated SMS listing, shelf-life pricing, matching and an impact dashboard — on free and open-source tools.</p></div>
-      <div class="later"><div class="when">Months 1–4</div><h3>Pilot</h3><p>One Dhaka-area district with a superstore, processors, a food bank and local farmers. Real SMS and bKash.</p></div>
-      <div class="later"><div class="when">Months 5–12</div><h3>Scale</h3><p>More districts, shared cold-box routes, shop subscriptions and impact reports for FMCG brands.</p></div>
-    </div>
-    <div style="margin-top: 30px;">
-      <div class="label" style="margin-bottom: 0;">Team 404_hunger · BRAC University</div>
-      <div class="team" style="margin-top: 10px;">
-        <div style="padding-bottom:0"><b>Mashrafi Mahmud Rafi</b><span>Team Leader · CSE</span></div>
-        <div style="padding-bottom:0"><b>Suhala Nagari</b><span>CS</span></div>
-        <div style="padding-bottom:0"><b>Himadri Shikhor Mondal</b><span>CS</span></div>
-        <div style="padding-bottom:0"><b>Rida Nawar</b><span>CSE</span></div>
-      </div>
-    </div>
+  <div class="label"><b>06</b> &nbsp;References</div>
+  <h2 style="font-size: 32px;">Sources <em>for every figure in this deck.</em></h2>
+  <div class="content" style="margin-top: 24px;">
+    <ol class="reflist">
+      <li><span>1</span><div><b>World Bank, FAO &amp; CPD</b> — Bangladesh Food Loss and Waste Diagnostic. Financial Express, 30 Sep 2025.<a href="https://thefinancialexpress.com.bd/national/some-34pc-crops-worth-4pc-of-gdp-lost-pre-consumption">thefinancialexpress.com.bd/national/some-34pc-crops-worth-4pc-of-gdp-lost-pre-consumption</a></div></li>
+      <li><span>2</span><div><b>BARC</b> — Keynote, World Food Day 2024 seminar. BSS, 16 Oct 2024.<a href="https://www.bssnews.net/news/216594">bssnews.net/news/216594</a></div></li>
+      <li><span>3</span><div><b>UNEP</b> — Food Waste Index Report 2024. TBS, 27 Mar 2024.<a href="https://www.tbsnews.net/bangladesh/bangladeshi-wastes-82kg-food-year-home-more-american-dutch-japanese-817246">tbsnews.net/bangladesh/bangladeshi-wastes-82kg-food-year-home-more-american-dutch-japanese-817246</a></div></li>
+      <li><span>4</span><div><b>FSIN &amp; GNAFC</b> — Global Report on Food Crises 2026. Daily Star, 25 Apr 2026.<a href="https://www.thedailystar.net/business/news/16-crore-people-bangladesh-faced-acute-food-insecurity-last-year-4160416">thedailystar.net/business/news/16-crore-people-bangladesh-faced-acute-food-insecurity-last-year-4160416</a></div></li>
+      <li><span>5</span><div><b>Future Startup</b> — A list of Bangladesh's most fascinating agritech startups, 23 Oct 2024.<a href="https://futurestartup.com/2024/10/23/a-list-of-bangladeshs-most-fascinating-agritech-startups/">futurestartup.com/2024/10/23/a-list-of-bangladeshs-most-fascinating-agritech-startups</a></div></li>
+      <li><span>6</span><div><b>Foodi Food Rescue</b> — Bangladesh Monitor, 24 May 2025; TBS, 12 Mar 2026.<a href="https://bangladeshmonitor.com.bd/en/foodi-launches-industry-first-food-rescue-feature-to-combat-food-waste">bangladeshmonitor.com.bd/en/foodi-launches-industry-first-food-rescue-feature-to-combat-food-waste</a><a href="https://www.tbsnews.net/features/food/interesting-case-foodi-organised-disruption-1385916">tbsnews.net/features/food/interesting-case-foodi-organised-disruption-1385916</a></div></li>
+      <li><span>7</span><div><b>Industry &amp; company estimates</b> — FMCG and retail market, Shwapno outlets. TBS, 14 May 2026.<a href="https://www.tbsnews.net/node/1438701">tbsnews.net/node/1438701</a></div></li>
+      <li><span>8</span><div><b>Bangladesh Bureau of Statistics</b> — ICT use survey, Jan–Mar 2026. Dhaka Tribune, 25 Jul 2026.<a href="https://www.dhakatribune.com/bangladesh/415972/bbs-survey-over-57-of-bangladeshi-households-now">dhakatribune.com/bangladesh/415972/bbs-survey-over-57-of-bangladeshi-households-now</a></div></li>
+      <li><span>9</span><div><b>Bangladesh Bank</b> — MFS data, Aug 2025. Financial Express, 19 Oct 2025.<a href="https://thefinancialexpress.com.bd/economy/bangladesh/mfs-transactions-rebound-in-aug">thefinancialexpress.com.bd/economy/bangladesh/mfs-transactions-rebound-in-aug</a></div></li>
+      <li><span>10</span><div><b>LixCap</b> — Cold Chain Investment Conference 2024. TBS, 28 Feb 2024.<a href="https://www.tbsnews.net/bangladesh/bangladesh-faces-24b-annual-post-harvest-losses-lixcap-800682">tbsnews.net/bangladesh/bangladesh-faces-24b-annual-post-harvest-losses-lixcap-800682</a></div></li>
+      <li><span>11</span><div><b>FAO</b> — International Day of Awareness of Food Loss and Waste 2025. FAO Newsroom, 29 Sep 2025.<a href="https://www.fao.org/newsroom/detail/targeted-investments-to-combat-food-loss-and-waste-and-generate-triple-wins/en">fao.org/newsroom/detail/targeted-investments-to-combat-food-loss-and-waste-and-generate-triple-wins/en</a></div></li>
+    </ol>
   </div>
-  <div class="foot">
-    <div class="refs"><span>7</span> Industry estimates, <a href="https://www.tbsnews.net/node/1438701">TBS, 14 May 2026</a> &nbsp; <span>10</span> LixCap, Cold Chain Investment Conference 2024, <a href="https://www.tbsnews.net/bangladesh/bangladesh-faces-24b-annual-post-harvest-losses-lixcap-800682">TBS, 28 Feb 2024</a> &nbsp; <span>11</span> <a href="https://www.fao.org/newsroom/detail/targeted-investments-to-combat-food-loss-and-waste-and-generate-triple-wins/en">FAO, 29 Sep 2025</a></div>
-    <div class="pg">07 / 07</div>
-  </div>
+  <div class="foot"><div class="refs">All sources dated Dec 2023 or later · links checked Dec 2026</div><div class="pg">07 / 07</div></div>
 </section>
 
 </body>

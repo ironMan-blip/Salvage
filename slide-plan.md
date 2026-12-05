@@ -170,11 +170,11 @@ Submission format: **Lean Canvas / Pitch Deck (Google Drive PDF)**. The pitch sl
 | 2 | Problem | Problem · Existing alternatives | D1, D2/D3, D5, D6 + agritech, Foodi, superstores |
 | 3 | Customers & value | Customer segments · Early adopters · Unique value proposition | D12, D13 |
 | 4 | Solution | Solution · Unfair advantage | — |
-| 5 | Business model | Channels · Revenue streams · Cost structure · Key metrics | — |
+| 5 | Business model, market, roadmap & team | Channels · Revenue streams · Cost structure · Key metrics | D10, D4, D8 |
 | 6 | Lean Canvas | All 9 blocks on one page | — |
-| 7 | Market, roadmap & team | — | D10, D4, D8 |
+| 7 | References | — | All sources, numbered as in the footnotes |
 
-Citation style on slides: small footnote under each number, e.g. "UNEP FWI 2024, TBS, 27 Mar 2024". Full links live in this file (7-slide cap leaves no room for a sources slide).
+Citation style on slides: small footnote under each number, e.g. "UNEP FWI 2024, TBS, 27 Mar 2024". Full list on slide 7 and in this file.
 
 ## Still open
 1. Pilot goals (100 t, 500+ farmers, 20 outlets, < 24 h): keep, lower, or set your own?
