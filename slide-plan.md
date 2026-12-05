@@ -162,17 +162,19 @@ Severity: 🔴 a judge or a real user can break the idea · 🟠 must have an an
 
 ## Slide plan
 
-| # | Slide | Message | Data | Change vs current draft |
-|---|-------|---------|------|--------------------------|
-| 1 | Cover | Salvage turns tomorrow's waste into today's sale | — | Keep |
-| 2 | Problem | Bangladesh loses a third of its food while 16 M people go hungry | D1, D2, D3, D5, D6, D7 (+ D8 as one global line) | Replace all 3 stats with Bangladesh figures |
-| 3 | Solution | Surplus reaches a buyer in hours, not days | D12, D13 (why SMS + mobile payment works) | Name the 4 technologies clearly; add "why now" line with D12, D13 |
-| 4 | Lean Canvas | The whole model on one page | Short refs to D1, D9 | Match wording to slides 3 and 5 |
-| 5 | Business model & market | A Tk 80,000 crore market with almost no surplus channel | D4, D9, D10, D11 + one illustrative sale (labelled as example) | Add market size + example sale |
-| 6 | Impact & validation | Every kilo measured against SDG 12.3 | D8 (global target), D6 | Add validation plan; pilot goals labelled as goals |
-| 7 | Roadmap & team | From idea to pilot in 4 months | — | Fix Phase 0 ("Build MVP", not "built and demoed") |
+Submission format: **Lean Canvas / Pitch Deck (Google Drive PDF)**. The pitch slides run in Lean Canvas order, then the one-page canvas.
 
-Citation style on slides: small footnote under each number, e.g. "UNEP Food Waste Index 2024, via TBS, 27 Mar 2024". Full links live in this file (7-slide cap leaves no room for a sources slide).
+| # | Slide | Lean Canvas blocks | Data |
+|---|-------|--------------------|------|
+| 1 | Cover | — | — |
+| 2 | Problem | Problem · Existing alternatives | D1, D2/D3, D5, D6 + agritech, Foodi, superstores |
+| 3 | Customers & value | Customer segments · Early adopters · Unique value proposition | D12, D13 |
+| 4 | Solution | Solution · Unfair advantage | — |
+| 5 | Business model | Channels · Revenue streams · Cost structure · Key metrics | — |
+| 6 | Lean Canvas | All 9 blocks on one page | — |
+| 7 | Market, roadmap & team | — | D10, D4, D8 |
+
+Citation style on slides: small footnote under each number, e.g. "UNEP FWI 2024, TBS, 27 Mar 2024". Full links live in this file (7-slide cap leaves no room for a sources slide).
 
 ## Still open
 1. Pilot goals (100 t, 500+ farmers, 20 outlets, < 24 h): keep, lower, or set your own?

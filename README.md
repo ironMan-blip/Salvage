@@ -17,7 +17,7 @@ Salvage is a Bangla app and SMS service. It sells surplus and near-expiry food t
 
 | File | What it is |
 |---|---|
-| `salvage-deck.html` | The pitch deck (7 slides). Open it in a web browser. |
+| `salvage-deck.html` | The pitch deck (7 slides, in Lean Canvas order). Open it in a web browser. |
 | `Salvage_404_hunger_AM26-0365.pdf` | The same deck as a PDF, for submission. |
 | `slide-plan.md` | The working plan: all data and sources, feature details, edge cases, security risks and open questions. |
 | `README.md` | This file. |
@@ -253,7 +253,7 @@ See `slide-plan.md` for the full list of edge cases and security fixes.
 
 ## Sources
 
-Every number comes from a source dated December 2023 or later. The full list with links is in `slide-plan.md` and on the last slide of the deck.
+Every number comes from a source dated December 2023 or later. The full list with links is in `slide-plan.md`; each slide cites its sources in a footnote.
 
 1. World Bank, FAO & CPD: Bangladesh Food Loss and Waste Diagnostic (Financial Express, 30 Sep 2025)
 2. BARC: World Food Day 2024 seminar (BSS, 16 Oct 2024)
