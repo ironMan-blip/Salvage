@@ -31,21 +31,23 @@
 <body class="m-0 h-full bg-tomato text-base leading-[1.45] text-ink">
 <div class="grid min-h-full grid-cols-[1fr_minmax(0,440px)_1fr] max-[900px]:block">
   <div class="max-w-90 self-center justify-self-end p-8 max-[900px]:hidden">
-    <h1 class="mb-4 text-[56px] leading-[0.9] font-extrabold uppercase font-stretch-extra-condensed">Salvage app prototype</h1>
+    <h1 class="mb-4 text-5xl leading-[0.95] font-extrabold uppercase font-stretch-extra-condensed">Salvage app prototype</h1>
     <p class="mb-3">This is the phone app, shown at phone width. Pick a role, then use the demo clock to move time forward and watch the price fall down the rescue ladder.</p>
     <p class="mb-3">Everything runs in your browser and is saved only on this device. No real SMS, payments or accounts.</p>
     <p><a class="link" href="index.html">Back to the landing page</a></p>
   </div>
-  <div class="relative flex min-h-screen flex-col bg-paper">
-    <header class="sticky top-0 z-5 flex items-center gap-3 bg-ink px-4 py-3 pt-[max(12px,env(safe-area-inset-top))] text-white">
-      <a class="text-2xl font-extrabold tracking-[0.01em] uppercase font-stretch-extra-condensed" href="#/">Salvage</a>
-      <span class="flex-1"></span>
-      <button class="btn btn-sm rounded-full border-0 bg-[#262626] font-semibold text-white" id="langBtn" type="button"></button>
-      <a class="btn btn-sm rounded-full border-0 bg-[#262626] font-semibold text-white" href="#/" id="roleBtn"></a>
-    </header>
-    <div class="sticky top-15 z-4 flex items-center gap-2 bg-[#1b1b1b] px-4 py-2 text-sm text-white" id="clock" hidden></div>
-    <main id="main" tabindex="-1" class="flex-1 px-4 pt-5 pb-28 outline-none"></main>
-    <nav class="dock fixed left-1/2 w-[min(100%,440px)] -translate-x-1/2 bg-ink text-[#bbb] z-6" id="tabs" hidden aria-label="App"></nav>
+  <div class="relative flex min-h-svh flex-col bg-paper">
+    <div class="sticky top-0 z-5 bg-ink text-white">
+      <header class="flex items-center gap-2 px-4 py-3 pt-[max(12px,env(safe-area-inset-top))]">
+        <a class="text-2xl font-extrabold tracking-[0.01em] uppercase font-stretch-extra-condensed" href="#/">Salvage</a>
+        <span class="flex-1"></span>
+        <button class="btn btn-sm rounded-full border-0 bg-white/12 font-semibold text-white shadow-none hover:bg-white/20" id="langBtn" type="button"></button>
+        <a class="btn btn-sm rounded-full border-0 bg-white/12 font-semibold text-white shadow-none hover:bg-white/20" href="#/" id="roleBtn"></a>
+      </header>
+      <div class="flex items-center gap-2 bg-white/6 px-4 py-2 text-sm" id="clock" hidden></div>
+    </div>
+    <main id="main" tabindex="-1" class="flex-1 px-4 pt-6 pb-32 outline-none"></main>
+    <nav class="dock dock-md fixed left-1/2 z-6 w-[min(100%,440px)] -translate-x-1/2 bg-ink text-white/60" id="tabs" hidden aria-label="App"></nav>
   </div>
 </div>
 <div class="toast toast-center bottom-20 z-9 w-[min(400px,calc(100%-32px))]" id="toast" role="status" aria-live="polite"></div>
@@ -60,23 +62,34 @@ if (!still) import('https://cdn.jsdelivr.net/npm/motion@12/+esm').then(m => { an
 
 // ---------- class recipes (Tailwind + daisyUI) ----------
 const C = {
-  title: 'mt-1 mb-1.5 text-[40px] leading-[0.95] font-extrabold uppercase font-stretch-extra-condensed',
-  sub: 'mb-4.5 text-muted',
-  card: 'card mb-3 rounded-[14px] bg-white p-4 shadow-[0_1px_0_rgb(0_0_0/0.06)]',
+  title: 'mb-1.5 text-[28px] leading-tight font-extrabold tracking-[-0.01em]',
+  h3: 'mt-8 mb-3 text-lg font-bold',
+  sub: 'mb-5 text-muted',
+  card: 'card mb-3 rounded-2xl bg-white p-4',
   tap: 'transition-transform active:scale-[0.985]',
   row: 'flex items-baseline justify-between gap-3',
   big: 'text-[30px] leading-none font-extrabold font-stretch-extra-condensed',
   huge: 'text-[64px] leading-[0.9] font-extrabold tracking-[0.04em] font-stretch-extra-condensed',
   meta: 'text-sm text-muted',
-  btn: 'btn mt-2.5 h-13 w-full rounded-xl border-0 text-[17px] font-bold',
-  lime: 'bg-lime text-ink', dark: 'bg-ink text-white', ghost: 'bg-soft text-ink', bad: 'bg-[#ffe1dd] text-bad',
+  btn: 'btn mt-2.5 h-13 w-full rounded-full border-0 text-[17px] font-bold shadow-none',
+  lime: 'bg-lime text-ink hover:bg-[#cfe80f]', dark: 'bg-ink text-white hover:bg-[#262626]', ghost: 'bg-soft text-ink hover:bg-line', bad: 'bg-transparent text-bad hover:bg-[#ffe1dd]',
   label: 'mt-3.5 mb-1.5 block font-semibold',
-  input: 'input h-12 w-full rounded-[10px] border-2 border-line text-[17px] focus:border-ink',
-  select: 'select h-12 w-full rounded-[10px] border-2 border-line text-[17px] focus:border-ink',
+  input: 'input h-12 w-full rounded-xl border-2 border-line text-[17px] focus:border-ink focus:outline-none',
+  select: 'select h-12 w-full rounded-xl border-2 border-line text-[17px] focus:border-ink focus:outline-none',
   hint: 'mt-1.5 text-sm text-muted',
   err: 'font-semibold text-bad',
 };
 const TAG = { full: 'bg-[#e6f4ea]', markdown: 'bg-[#fff1c2]', processor: 'bg-[#ffe0d3]', restaurant: 'bg-[#ffd0e0]', foodbank: 'bg-[#dbe8ff]', compost: 'bg-[#e2dcd8]' };
+
+const svg = d => `<svg class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  home: svg('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  new: svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
+  sms: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>'),
+  impact: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  alerts: svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'),
+  next: svg('<path d="m9 6 6 6-6 6"/>'),
+};
 
 // ---------- data ----------
 const BUYERS = [
@@ -98,7 +111,7 @@ const FEE = 0.10; // shortcut: flat 10% sale fee, the team still has to settle 8
 
 const T = {
   en: {
-    lang: 'বাংলা', switchRole: 'Role', pick: 'Who are you?', pickSub: 'Pick a role to try the app. You can switch at any time.',
+    lang: 'বাংলা', switchRole: 'Role', sellGroup: 'I have food to sell', buyGroup: 'I buy or receive food', pick: 'Who are you?', pickSub: 'Pick a role to try the app. You can switch at any time.',
     clock: 'Demo clock', plus6: '+6 h', reset: 'Reset demo', myFood: 'My food', newL: 'New', sms: 'SMS', impact: 'Impact', alerts: 'Alerts',
     homeSeller: 'My food', homeSellerSub: 'Your listings. The price falls as the use-by time gets closer.',
     homeBuyer: 'Food near you', homeBuyerSub: 'Alerts for food that fits you, nearest first. You see the area, not the exact farm, until you accept.',
@@ -127,7 +140,7 @@ const T = {
     you: 'you',
   },
   bn: {
-    lang: 'English', switchRole: 'ভূমিকা', pick: 'আপনি কে?', pickSub: 'অ্যাপটি দেখতে একটি ভূমিকা বেছে নিন। যেকোনো সময় বদলাতে পারবেন।',
+    lang: 'English', switchRole: 'ভূমিকা', sellGroup: 'আমার বিক্রির খাবার আছে', buyGroup: 'আমি খাবার কিনি বা গ্রহণ করি', pick: 'আপনি কে?', pickSub: 'অ্যাপটি দেখতে একটি ভূমিকা বেছে নিন। যেকোনো সময় বদলাতে পারবেন।',
     clock: 'ডেমো ঘড়ি', plus6: '+৬ ঘ', reset: 'ডেমো রিসেট', myFood: 'আমার খাবার', newL: 'নতুন', sms: 'SMS', impact: 'প্রভাব', alerts: 'সতর্কবার্তা',
     homeSeller: 'আমার খাবার', homeSellerSub: 'আপনার তালিকা। মেয়াদ যত কাছে আসে, দাম তত কমে।',
     homeBuyer: 'কাছের খাবার', homeBuyerSub: 'আপনার উপযোগী খাবার, সবচেয়ে কাছেরটা আগে। গ্রহণের আগে শুধু এলাকা দেখাবে।',
@@ -203,7 +216,7 @@ function tick() {
 }
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.innerHTML = `<div class="alert rounded-xl border-0 bg-ink text-white">${esc(msg)}</div>`;
+  el.innerHTML = `<div class="alert rounded-2xl border-0 bg-ink text-white">${esc(msg)}</div>`;
   animate(el.firstChild, { opacity: [0, 1], y: [20, 0] }, { duration: 0.24, ease: [0.22, 1, 0.36, 1] });
   clearTimeout(toast.h); toast.h = setTimeout(() => el.replaceChildren(), 2400);
 }
@@ -231,23 +244,25 @@ function listCard(l) {
 
 const views = {
   roles() {
+    const group = kind => `<div class="grid gap-2">${Object.entries(ROLES).filter(([, r]) => r.kind === kind).map(([k, r]) => `<button class="flex cursor-pointer items-center gap-3 rounded-2xl bg-white p-4 text-left transition-colors hover:bg-soft ${C.tap}" type="button" data-role="${k}"><span class="grid flex-1 gap-0.5"><b class="text-lg">${name(r)}</b><span class="${C.meta}">${name(r.who)}</span></span><span class="text-muted">${ICON.next}</span></button>`).join('')}</div>`;
     return `<h2 class="${C.title}">${t('pick')}</h2><p class="${C.sub}">${t('pickSub')}</p>
-    <div class="grid gap-2.5">${Object.entries(ROLES).map(([k, r]) => `<button class="card cursor-pointer gap-0.5 rounded-[14px] bg-white p-4 text-left ${C.tap}" type="button" data-role="${k}"><b class="text-[19px]">${name(r)}</b><span class="${C.meta}">${name(r.who)}</span></button>`).join('')}</div>`;
+    <h3 class="mb-2 font-semibold text-muted">${t('sellGroup')}</h3>${group('seller')}
+    <h3 class="mt-6 mb-2 font-semibold text-muted">${t('buyGroup')}</h3>${group('buyer')}`;
   },
   home() {
     if (role().kind === 'seller') {
       const mine = S.listings.filter(l => l.by === S.role);
       return `<h2 class="${C.title}">${t('homeSeller')}</h2><p class="${C.sub}">${t('homeSellerSub')}</p>
-      ${mine.map(listCard).join('') || `<p>${t('none')}</p>`}
-      <a class="${C.btn} ${C.lime}" href="#/new">${t('newTitle')}</a><a class="${C.btn} ${C.ghost}" href="#/sms">${t('smsTitle')}</a>`;
+      <div class="mb-5 grid grid-cols-2 gap-2"><a class="${C.btn} ${C.lime} mt-0" href="#/new">${t('newTitle')}</a><a class="${C.btn} ${C.ghost} mt-0" href="#/sms">${t('smsTitle')}</a></div>
+      ${mine.map(listCard).join('') || `<div class="${C.card} text-muted">${t('none')}</div>`}`;
     }
     const b = me();
     const open = S.listings.filter(l => l.status === 'listed' && ladderStep(left(l)).buyers.includes(b.type));
     const mine = S.listings.filter(l => l.buyerId === b.id);
     return `<h2 class="${C.title}">${t('homeBuyer')}</h2><p class="${C.sub}">${name(b)}, ${b.area}. ${t('homeBuyerSub')}</p>
       ${open.map(listCard).join('') || `<div class="${C.card}">${t('noAlerts')}</div>`}
-      <h2 class="${C.title} mt-7 text-[30px]">${t('myPickups')}</h2>
-      ${mine.map(listCard).join('') || `<p>${t('none')}</p>`}`;
+      <h3 class="${C.h3}">${t('myPickups')}</h3>
+      ${mine.map(listCard).join('') || `<div class="${C.card} text-muted">${t('none')}</div>`}`;
   },
   new() {
     const def = S.role === 'shop' ? 'yogurt' : 'tomato';
@@ -257,10 +272,10 @@ const views = {
       <label class="${C.label}" for="nf">${t('food')}</label><select class="${C.select}" id="nf" name="food">${opts}</select>
       <label class="${C.label}" for="nq">${t('qty')}</label><input class="${C.input}" id="nq" name="qty" type="number" inputmode="decimal" min="1" max="100000" required value="${S.role === 'shop' ? 40 : 300}">
       <span class="${C.label}" id="ngl">${t('grade')}</span>
-      <div class="join w-full" role="group" aria-labelledby="ngl">${Object.keys(GRADE).map(g => `<button class="btn join-item h-11.5 flex-1 border-2 border-line bg-white font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white" type="button" data-g="${g}" aria-pressed="${g === 'B'}">${g}</button>`).join('')}</div>
+      <div class="grid grid-cols-3 gap-1 rounded-xl bg-soft p-1" role="group" aria-labelledby="ngl">${Object.keys(GRADE).map(g => `<button class="btn h-10 rounded-lg border-0 bg-transparent font-bold shadow-none aria-pressed:bg-ink aria-pressed:text-white" type="button" data-g="${g}" aria-pressed="${g === 'B'}">${g}</button>`).join('')}</div>
       <p class="${C.hint}">${t('gradeHint')}</p>
       <label class="${C.label}" for="nh">${t('hours')}</label><input class="${C.input}" id="nh" name="hours" type="number" inputmode="numeric" min="1" max="720" required value="${S.role === 'shop' ? 48 : 72}">
-      <div class="card mt-4 rounded-[14px] bg-soft p-4"><div class="${C.row}"><span>${t('priceNow')}</span><b class="${C.big}" id="prev"></b></div><div class="${C.meta}" id="prevStep"></div></div>
+      <div class="card mt-5 rounded-2xl bg-soft p-4"><div class="${C.row}"><span>${t('priceNow')}</span><b class="${C.big}" id="prev"></b></div><div class="${C.meta}" id="prevStep"></div></div>
       <p class="${C.err}" id="nerr" role="alert"></p>
       <button class="${C.btn} ${C.lime}" type="submit">${t('create')}</button>
     </form>`;
@@ -276,10 +291,10 @@ const views = {
     <form class="mt-2.5 grid grid-cols-[1fr_auto_auto] gap-2" id="smsForm">
       <label class="sr-only" for="smsIn">SMS</label>
       <input class="${C.input} uppercase" id="smsIn" placeholder="${t('smsPh')}" autocomplete="off" maxlength="60">
-      ${voice ? `<button class="btn h-12 rounded-xl border-0 px-4 font-bold ${C.ghost}" type="button" id="voiceBtn">${t('voice')}</button>` : '<span></span>'}
-      <button class="btn h-12 rounded-xl border-0 px-4 font-bold ${C.dark}" type="submit">${t('send')}</button>
+      ${voice ? `<button class="btn h-12 rounded-full border-0 px-4 font-bold shadow-none ${C.ghost}" type="button" id="voiceBtn">${t('voice')}</button>` : '<span></span>'}
+      <button class="btn h-12 rounded-full border-0 px-5 font-bold shadow-none ${C.dark}" type="submit">${t('send')}</button>
     </form>
-    <div class="mt-3 flex flex-wrap gap-2">${ex.map(e => `<button class="btn btn-sm rounded-full border-0 bg-soft font-semibold text-ink" type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>`;
+    <div class="mt-3 flex flex-wrap gap-2">${ex.map(e => `<button class="btn btn-sm rounded-full border-0 bg-soft font-semibold text-ink shadow-none hover:bg-line" type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>`;
   },
   l(id) {
     const l = S.listings.find(x => x.id === id);
@@ -288,28 +303,27 @@ const views = {
     const isSeller = role().kind === 'seller', b = me();
     const buyer = buyerById(l.buyerId), alerted = buyerById(l.alertedTo);
     const head = `<a href="#/home" class="${C.meta} link link-hover">← ${t(isSeller ? 'myFood' : 'alerts')}</a>
-      <h2 class="${C.title} mt-2.5">${name(f)} · ${l.qty} ${f.unit}</h2>
+      <h2 class="${C.title} mt-3">${name(f)} · ${l.qty} ${f.unit}</h2>
       <p class="${C.sub}">${l.id} · ${t('grade')} ${l.grade} · ${l.channel.toUpperCase()} · ${t('area')}: ${esc(sellerArea(l))}${!isSeller && b ? ' · ' + t('dist') + ' ' + b.km + ' km' : ''}</p>
       <div class="${C.card}"><div class="${C.row}"><span>${t('priceNow')}</span>${stepTag(l)}</div>
       <div class="${C.row} mt-2"><span class="${C.huge} text-5xl">${priceLbl(l, p)}</span><span class="${C.meta}">${p && priceLbl(l, p) !== '—' ? tk(p * l.qty) + ' ' + t('total') : ''}</span></div>
       ${l.status === 'listed' ? `<div class="${C.meta} mt-1.5">${h} ${t('hLeft')}</div>` : ''}</div>`;
     const cur = l.status === 'listed' ? step : (l.status === 'compost' ? LADDER[5] : null);
     const ci = cur ? LADDER.indexOf(cur) : -1;
-    const ladder = `<div class="${C.card}"><b>${t('ladder')}</b><ol class="m-0 list-none p-0">${LADDER.map((s, i) => {
+    const ladder = `<div class="${C.card}"><b class="mb-1">${t('ladder')}</b><ol class="m-0 list-none p-0">${LADDER.map((s, i) => {
       const now = cur === s, past = i < ci;
       return `<li class="grid grid-cols-[14px_1fr_auto] items-center gap-2.5 py-2 ${now ? 'font-bold text-ink' : 'text-muted'} ${past ? 'line-through' : ''}">
         <span class="size-3 rounded-full ${now ? 'bg-tomato ring-4 ring-[#ffd8ca]' : 'bg-line'}"></span><span>${name(s)}</span>
-        <span class="${C.meta}">${s.min === -Infinity ? '0 h' : '≥ ' + s.min + ' h'}${s.off ? ' · −' + s.off + '%' : ''}</span></li>`;
+        <span class="${C.meta}">${s.min === -Infinity ? t('pastUse') : '≥ ' + s.min + ' h'}${s.id === 'foodbank' ? ' · ' + t('free') : s.off && s.off < 100 ? ' · −' + s.off + '%' : ''}</span></li>`;
     }).join('')}</ol></div>`;
     const order = ['listed', 'pickup', 'paid'];
     const at = l.status === 'donated' ? 2 : order.indexOf(l.status);
     const timeline = ['rejected', 'compost'].includes(l.status) ? '' :
-      `<div class="${C.card}"><b>${t('status')}</b><ul class="steps steps-vertical">${['st_listed', 'st_pickup', l.status === 'donated' ? 'st_donated' : 'st_paid'].map((k, i) => `<li class="step ${i <= at ? 'step-success' : 'text-muted'}">${t(k)}</li>`).join('')}</ul></div>`;
+      `<div class="${C.card}"><b>${t('status')}</b><ul class="steps steps-vertical min-h-0">${['st_listed', 'st_pickup', l.status === 'donated' ? 'st_donated' : 'st_paid'].map((k, i) => `<li class="step ${i <= at ? 'step-success' : 'text-muted'}">${t(k)}</li>`).join('')}</ul></div>`;
 
     let act = '';
     if (l.status === 'listed' && isSeller) {
-      act = `<div class="${C.card}"><div>${alerted ? `${t('alertSent')}: <b>${name(alerted)}</b>, ${alerted.area} · ${alerted.km} km` : t('noMatch')}</div></div>
-        <button class="${C.btn} ${C.bad}" type="button" data-act="cancel">${t('cancel')}</button>`;
+      act = `<div class="${C.card} bg-soft"><div>${alerted ? `${t('alertSent')}: <b>${name(alerted)}</b>, ${alerted.area} · ${alerted.km} km` : t('noMatch')}</div></div>`;
     } else if (l.status === 'listed' && b && step.buyers.includes(b.type)) {
       act = `<button class="${C.btn} ${C.lime}" type="button" data-act="accept">${b.type === 'foodbank' ? t('acceptDon') : t('accept')}</button>`;
     } else if (l.status === 'pickup') {
@@ -330,7 +344,8 @@ const views = {
         : `<div class="${C.card}"><div><b>${t('st_donated')}</b> → ${buyer ? name(buyer) : ''}</div></div>`;
     } else if (l.status === 'compost') act = `<div class="${C.card}">${t('compostMsg')}</div>`;
     else if (l.status === 'rejected') act = `<div class="${C.card}"><b>${t('rejectedMsg')}</b><div class="${C.meta}">${t('reason')}: ${t('r_' + l.reason)}</div></div>`;
-    return head + act + timeline + ladder;
+    const cancelBtn = l.status === 'listed' && isSeller ? `<button class="${C.btn} ${C.bad}" type="button" data-act="cancel">${t('cancel')}</button>` : '';
+    return head + act + timeline + ladder + cancelBtn;
   },
   impact() {
     const done = S.listings.filter(l => l.status === 'paid' || l.status === 'donated');
@@ -341,7 +356,7 @@ const views = {
     const by = {};
     for (const l of done) { const k = l.status === 'donated' ? 'foodbank' : (buyerById(l.buyerId)?.type === 'restaurant' ? 'restaurant' : buyerById(l.buyerId)?.type === 'processor' ? 'processor' : 'markdown'); by[k] = (by[k] || 0) + l.qty * KG_PER[unitLbl(l.food)]; }
     const max = Math.max(1, ...Object.values(by));
-    const stat = (v, k) => `<div class="stat rounded-[14px] bg-white p-4"><div class="stat-value ${C.huge} text-[44px]">${v}</div><div class="stat-desc text-sm whitespace-normal text-muted">${t(k)}</div></div>`;
+    const stat = (v, k) => `<div class="stat rounded-2xl bg-white p-4"><div class="stat-value ${C.huge} text-[44px]">${v}</div><div class="stat-desc text-sm whitespace-normal text-muted">${t(k)}</div></div>`;
     return `<h2 class="${C.title}">${t('impTitle')}</h2><p class="${C.sub}">${t('impSub')}</p>
     <div class="grid grid-cols-2 gap-2.5">${stat(Math.round(kg), 'kg')}${stat(Math.round(kg * CO2_PER_KG), 'co2')}${stat(pct + '%', 'before')}${stat(avgH, 'pickupH')}</div>
     <div class="${C.card} mt-3"><b>${t('byStep')}</b>
@@ -369,13 +384,13 @@ function render() {
   rb.hidden = !S.role;
   const clock = document.getElementById('clock');
   clock.hidden = !S.role;
-  const pill = 'btn btn-sm rounded-full border-0 font-semibold';
-  clock.innerHTML = `<span>${t('clock')}</span><b class="text-xl font-extrabold text-lime font-stretch-extra-condensed">+${S.clock} h</b><span class="flex-1"></span><button class="${pill} bg-lime text-ink" type="button" data-act="plus6">${t('plus6')}</button><button class="${pill} bg-[#262626] text-white" type="button" data-act="reset">${t('reset')}</button>`;
+  const pill = 'btn btn-sm rounded-full border-0 font-semibold shadow-none';
+  clock.innerHTML = `<span class="text-white/70">${t('clock')}</span><b class="text-xl font-extrabold text-lime font-stretch-extra-condensed">+${S.clock} h</b><span class="flex-1"></span><button class="${pill} bg-lime text-ink hover:bg-[#cfe80f]" type="button" data-act="plus6">${t('plus6')}</button><button class="${pill} bg-white/12 text-white hover:bg-white/20" type="button" data-act="reset">${t('reset')}</button>`;
   const tabs = document.getElementById('tabs');
   tabs.hidden = !S.role;
   if (S.role) {
-    const items = role().kind === 'seller' ? [['home', t('myFood')], ['new', t('newL')], ['sms', t('sms')], ['impact', t('impact')]] : [['home', t('alerts')], ['impact', t('impact')]];
-    tabs.innerHTML = items.map(([h, lbl]) => `<a class="text-[13px] font-semibold ${h === view ? 'dock-active text-lime' : ''}" href="#/${h}" ${h === view ? 'aria-current="page"' : ''}>${lbl}</a>`).join('');
+    const items = role().kind === 'seller' ? [['home', t('myFood'), 'home'], ['new', t('newL'), 'new'], ['sms', t('sms'), 'sms'], ['impact', t('impact'), 'impact']] : [['home', t('alerts'), 'alerts'], ['impact', t('impact'), 'impact']];
+    tabs.innerHTML = items.map(([h, lbl, ic]) => `<a class="transition-colors hover:text-white ${h === view ? 'dock-active text-lime' : ''}" href="#/${h}" ${h === view ? 'aria-current="page"' : ''}>${ICON[ic]}<span class="dock-label text-xs font-semibold">${lbl}</span></a>`).join('');
   }
   wire(view, arg);
 }

@@ -30,43 +30,41 @@
 </head>
 <body class="m-0 bg-tomato font-sans text-body leading-normal text-ink">
 
-<header class="relative grid min-h-svh grid-rows-[auto_1fr_auto] px-m pt-7 pb-16">
+<header class="relative px-m pt-7 pb-[clamp(64px,8vw,120px)]">
   <div class="flex items-center justify-between gap-4">
     <a class="text-[1.75rem] font-extrabold uppercase font-stretch-extra-condensed focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink" href="#">Salvage</a>
     <nav aria-label="Main" class="flex items-center gap-[clamp(16px,2.4vw,36px)]">
       <a class="text-small font-medium underline decoration-transparent decoration-[0.07em] underline-offset-[0.2em] transition-colors hover:decoration-current focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink max-md:hidden" href="#how">How it works</a>
       <a class="text-small font-medium underline decoration-transparent decoration-[0.07em] underline-offset-[0.2em] transition-colors hover:decoration-current focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink max-md:hidden" href="#try">Try an SMS</a>
       <a class="text-small font-medium underline decoration-transparent decoration-[0.07em] underline-offset-[0.2em] transition-colors hover:decoration-current focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink max-md:hidden" href="#why">Why now</a>
-      <a class="inline-flex min-h-13 items-center justify-center bg-lime px-6.5 font-semibold text-ink transition duration-150 hover:bg-ink hover:text-lime focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink active:scale-97 max-md:min-h-11 max-md:px-4" href="app.html">Open the app</a>
+      <a class="inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-6 font-semibold text-ink transition duration-150 hover:bg-ink hover:text-lime focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink active:scale-97 max-md:min-h-11 max-md:px-4" href="app.html">Open the app</a>
     </nav>
   </div>
 
-  <div class="relative w-[min(100%,1240px)] self-center justify-self-center pt-30 pb-35 max-md:flex max-md:flex-col max-md:gap-4 max-md:py-6">
-    <div data-chip class="absolute top-10 left-[1%] z-2 grid min-h-20 w-75 -rotate-3 gap-1.5 rounded-[10px] bg-ink px-4 py-3 text-[15px] leading-tight text-white js:opacity-0 max-md:static max-md:order-1 max-md:min-h-15 max-md:w-auto max-md:rotate-0">
-      <label for="hours" class="flex justify-between gap-3 font-medium"><span>Hours left on 300 kg tomatoes</span><output id="hoursOut" for="hours" class="text-[26px] leading-none font-extrabold text-lime font-stretch-extra-condensed">60 h</output></label>
-      <input id="hours" type="range" min="0" max="72" step="1" value="60" class="m-0 h-7 w-full accent-lime focus-visible:outline-3 focus-visible:outline-lime">
-    </div>
-
-    <h1 class="m-0 text-center text-[clamp(64px,11.2vw,196px)] leading-[0.86] font-extrabold tracking-[-0.01em] uppercase font-stretch-extra-condensed max-md:order-2 max-md:text-[15.5vw]" aria-label="From farm loss to full plates">
-      <span class="-mb-[0.08em] flex items-center justify-center gap-[0.12em] overflow-hidden pb-[0.08em] max-md:flex-wrap"><span data-line class="block js:opacity-0">Farm loss to</span><span data-slot class="block h-[0.78em] w-[2.4em] flex-none overflow-hidden rounded-[0.1em] max-md:order-2 max-md:mt-[0.06em] max-md:h-[0.9em] max-md:w-full"><img class="size-full object-cover" src="assets/bangladeshi-tomato.jpg" width="1400" height="933" alt="A heap of ripe Bangladeshi tomatoes"></span></span>
-      <span class="-mb-[0.08em] flex items-center justify-center overflow-hidden pb-[0.08em]"><span data-line class="block js:opacity-0">full plates</span></span>
-    </h1>
-
-    <div class="md:contents max-md:order-3 max-md:grid max-md:grid-cols-2 max-md:gap-2.5">
-      <div data-chip class="absolute top-[calc(50%+10px)] left-[4%] z-2 grid min-h-20 w-75 rotate-[2.5deg] gap-1.5 rounded-[10px] bg-ink px-4 py-3 text-[15px] leading-tight text-white js:opacity-0 max-md:static max-md:min-h-15 max-md:w-auto max-md:rotate-0">
-        <div class="flex justify-between gap-3 font-medium max-md:flex-col max-md:gap-1"><span>Rescue ladder step</span></div>
-        <div class="text-[26px] leading-none font-extrabold text-lime font-stretch-extra-condensed" id="stepOut">Full price</div>
+  <div class="grid w-full items-center gap-x-5 gap-y-10 pt-16 pb-10 md:grid-cols-12 max-md:pt-10">
+    <div class="md:col-span-6">
+      <h1 data-rise class="m-0 text-[clamp(56px,8vw,128px)] leading-[0.88] font-extrabold tracking-[-0.01em] uppercase font-stretch-extra-condensed js:opacity-0">Farm loss to full plates</h1>
+      <p data-rise class="mt-6 mb-0 max-w-[40ch] text-lead leading-[1.35] js:opacity-0">Salvage sells surplus crops and near-expiry shop food to the nearest buyer who can use it, in Bangla, by app or SMS, before it spoils.</p>
+      <div data-rise class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 js:opacity-0">
+        <a class="inline-flex min-h-13 items-center justify-center rounded-full bg-ink px-7 font-semibold text-white transition duration-150 hover:bg-lime hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink active:scale-97" href="app.html">Try the prototype</a>
+        <a class="font-semibold underline decoration-2 underline-offset-[0.25em] focus-visible:outline-3 focus-visible:outline-ink" href="#how">How it works</a>
       </div>
-      <div data-chip class="absolute right-0 bottom-7.5 z-2 grid min-h-20 w-75 -rotate-2 gap-1.5 rounded-[10px] bg-ink px-4 py-3 text-[15px] leading-tight text-white js:opacity-0 max-md:static max-md:min-h-15 max-md:w-auto max-md:rotate-0">
-        <div class="flex justify-between gap-3 font-medium max-md:flex-col max-md:gap-1"><span>Price now</span><span class="text-[26px] leading-none font-extrabold text-lime font-stretch-extra-condensed" id="priceOut">Tk 34/kg</span></div>
-        <div class="grid grid-cols-2 rounded-md bg-[#2a2a2a] p-[3px]" role="group" aria-label="Tomato grade">
-          <button type="button" aria-pressed="false" data-grade="A" class="min-h-10 cursor-pointer rounded-sm font-semibold text-white transition-colors focus-visible:outline-3 focus-visible:outline-lime aria-pressed:bg-lime aria-pressed:text-ink max-md:min-h-11">Grade A</button>
-          <button type="button" aria-pressed="true" data-grade="B" class="min-h-10 cursor-pointer rounded-sm font-semibold text-white transition-colors focus-visible:outline-3 focus-visible:outline-lime aria-pressed:bg-lime aria-pressed:text-ink max-md:min-h-11">Grade B</button>
+    </div>
+    <div data-chip class="relative md:col-span-6 js:opacity-0">
+      <img class="aspect-4/3 w-full object-cover" src="assets/bangladeshi-tomato.jpg" width="1400" height="933" alt="A heap of ripe Bangladeshi tomatoes">
+      <div class="grid gap-4 bg-ink p-5 text-white md:absolute md:right-5 md:-bottom-10 md:w-90">
+        <label for="hours" class="flex items-baseline justify-between gap-3 font-medium"><span>300 kg tomatoes, hours left</span><output id="hoursOut" for="hours" class="text-[28px] leading-none font-extrabold text-lime font-stretch-extra-condensed">60 h</output></label>
+        <input id="hours" type="range" min="0" max="72" step="1" value="60" class="m-0 h-7 w-full accent-lime focus-visible:outline-3 focus-visible:outline-lime">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col-reverse gap-1"><span class="text-sm text-white/70">Rescue step</span><b class="text-[28px] leading-none font-extrabold text-lime font-stretch-extra-condensed" id="stepOut">Full price</b></div>
+          <div class="flex flex-col-reverse gap-1"><span class="text-sm text-white/70">Price now</span><b class="text-[28px] leading-none font-extrabold text-lime font-stretch-extra-condensed" id="priceOut">Tk 34/kg</b></div>
+        </div>
+        <div class="grid grid-cols-2 rounded-full bg-white/10 p-1" role="group" aria-label="Tomato grade">
+          <button type="button" aria-pressed="false" data-grade="A" class="min-h-10 cursor-pointer rounded-full font-semibold text-white transition-colors focus-visible:outline-3 focus-visible:outline-lime aria-pressed:bg-lime aria-pressed:text-ink">Grade A</button>
+          <button type="button" aria-pressed="true" data-grade="B" class="min-h-10 cursor-pointer rounded-full font-semibold text-white transition-colors focus-visible:outline-3 focus-visible:outline-lime aria-pressed:bg-lime aria-pressed:text-ink">Grade B</button>
         </div>
       </div>
     </div>
-
-    <p data-rise class="mx-auto mt-16 max-w-[44ch] text-center text-lead leading-[1.35] js:opacity-0 max-md:order-4 max-md:mt-2 max-md:text-[17px]">Salvage sells surplus crops and near-expiry shop food to the nearest buyer who can use it, in Bangla, by app or SMS, before it spoils.</p>
   </div>
 </header>
 
@@ -75,12 +73,13 @@
   <figcaption class="absolute bottom-4 left-m bg-black/55 px-2.5 py-1 text-small text-white">A vegetable stall in Old Dhaka. Photo: Muhammad Samiul Haque, CC BY-SA 4.0</figcaption>
 </figure>
 
-<section id="how" aria-label="How it works" class="px-m py-[clamp(120px,14vw,200px)]">
-  <ol class="m-0 list-none p-0 md:grid md:grid-cols-12 md:gap-x-5 md:gap-y-14">
-    <li data-reveal="0" class="js:opacity-0 max-md:mb-10 md:col-span-7 md:col-start-1"><h3 class="m-0 text-[clamp(40px,5.4vw,92px)] leading-[0.86] font-extrabold tracking-[-0.01em] uppercase font-stretch-extra-condensed max-md:text-[10.5vw]">First, send one SMS.</h3><p class="mt-3.5 max-w-[40ch] max-md:text-base">A farmer in Bogura types <b>TOMATO 300KG B</b> on any phone, even a basic one. Shops upload near-expiry stock in the app.</p></li>
-    <li data-reveal="0" class="js:opacity-0 max-md:mb-10 max-md:ml-[6vw] md:col-span-7 md:col-start-3"><h3 class="m-0 text-[clamp(40px,5.4vw,92px)] leading-[0.86] font-extrabold tracking-[-0.01em] uppercase font-stretch-extra-condensed max-md:text-[10.5vw]">The price falls with time.</h3><p class="mt-3.5 max-w-[40ch] max-md:text-base">48 hours left: full price. 24 hours: 30% off. Then processors, then restaurants, and at 4 hours a food bank.</p></li>
-    <li data-reveal="0" class="js:opacity-0 max-md:mb-10 max-md:ml-[12vw] md:col-span-7 md:col-start-5"><h3 class="m-0 text-[clamp(40px,5.4vw,92px)] leading-[0.86] font-extrabold tracking-[-0.01em] uppercase font-stretch-extra-condensed max-md:text-[10.5vw]">The nearest buyer is alerted.</h3><p class="mt-3.5 max-w-[40ch] max-md:text-base">Matched by grade, distance and hours left. Buyers see the area, never the farm, until a deal is made.</p></li>
-    <li data-reveal="0" class="js:opacity-0 max-md:mb-10 max-md:ml-[18vw] md:col-span-7 md:col-start-6"><h3 class="m-0 text-[clamp(40px,5.4vw,92px)] leading-[0.86] font-extrabold tracking-[-0.01em] uppercase font-stretch-extra-condensed max-md:text-[10.5vw]"><span class="box-decoration-clone bg-lime px-[0.08em]">One van. Then bKash.</span></h3><p class="mt-3.5 max-w-[40ch] max-md:text-base">A shared van collects from several sellers. The seller is paid only after the buyer accepts the food with a handover code.</p></li>
+<section id="how" aria-labelledby="how-h" class="px-m py-[clamp(120px,14vw,200px)]">
+  <h2 id="how-h" class="mt-0 mb-14 text-[clamp(40px,5vw,72px)] leading-[0.9] font-extrabold uppercase font-stretch-extra-condensed max-md:mb-10">How it works</h2>
+  <ol class="m-0 list-none p-0 md:grid md:grid-cols-12 md:gap-x-8 md:gap-y-12">
+    <li data-reveal="0" class="js:opacity-0 max-md:mb-12 md:col-span-6 lg:col-span-3"><h3 class="m-0 text-[clamp(26px,2.4vw,36px)] leading-[1.05] font-bold tracking-[-0.01em]">First, send one SMS.</h3><p class="mt-3 max-w-[40ch] text-base">A farmer in Bogura types <b>TOMATO 300KG B</b> on any phone, even a basic one. Shops upload near-expiry stock in the app.</p></li>
+    <li data-reveal="0" class="js:opacity-0 max-md:mb-12 md:col-span-6 lg:col-span-3"><h3 class="m-0 text-[clamp(26px,2.4vw,36px)] leading-[1.05] font-bold tracking-[-0.01em]">The price falls with time.</h3><p class="mt-3 max-w-[40ch] text-base">48 hours left: full price. 24 hours: 30% off. Then processors, then restaurants, and at 4 hours a food bank.</p></li>
+    <li data-reveal="0" class="js:opacity-0 max-md:mb-12 md:col-span-6 lg:col-span-3"><h3 class="m-0 text-[clamp(26px,2.4vw,36px)] leading-[1.05] font-bold tracking-[-0.01em]">The nearest buyer is alerted.</h3><p class="mt-3 max-w-[40ch] text-base">Matched by grade, distance and hours left. Buyers see the area, never the farm, until a deal is made.</p></li>
+    <li data-reveal="0" class="js:opacity-0 max-md:mb-12 md:col-span-6 lg:col-span-3"><h3 class="m-0 text-[clamp(26px,2.4vw,36px)] leading-[1.05] font-bold tracking-[-0.01em]"><span class="box-decoration-clone bg-lime px-[0.08em]">One van. Then bKash.</span></h3><p class="mt-3 max-w-[40ch] text-base">A shared van collects from several sellers. The seller is paid only after the buyer accepts the food with a handover code.</p></li>
   </ol>
 </section>
 
@@ -88,10 +87,10 @@
   <h2 id="try-h" class="sr-only">Try an SMS listing</h2>
   <div class="relative flex items-center">
     <label for="smsIn" class="sr-only">Type a listing as an SMS</label>
-    <input id="smsIn" value="TOMATO 300KG B" autocomplete="off" spellcheck="false" maxlength="60" class="w-full border-0 bg-transparent p-0 text-[clamp(56px,10vw,168px)] leading-none font-extrabold tracking-[-0.01em] text-ink uppercase caret-ink font-stretch-extra-condensed focus-visible:shadow-[inset_0_-6px_0_var(--color-ink)] focus-visible:outline-none">
+    <input id="smsIn" value="TOMATO 300KG B" autocomplete="off" spellcheck="false" maxlength="60" class="w-full border-0 bg-transparent p-0 text-[clamp(56px,10vw,168px)] leading-none font-extrabold tracking-[-0.01em] text-ink uppercase caret-ink font-stretch-extra-condensed focus-visible:outline-3 focus-visible:outline-offset-8 focus-visible:outline-ink">
   </div>
   <p class="mt-3 mb-0 max-w-[60ch]">Type a listing the way a farmer would send it: food, amount, grade, and optionally the time left (2D, 10H). Bangla works too.</p>
-  <div class="mt-12 max-w-140 rounded-xl bg-white px-5 py-2 text-base text-ink max-md:mt-7" aria-live="polite" id="answer"></div>
+  <div class="mt-12 grid max-w-140 gap-1 rounded-2xl bg-white p-5 text-base text-ink max-md:mt-7" aria-live="polite" id="answer"></div>
   <div class="mt-auto flex flex-wrap items-baseline gap-x-7 gap-y-2 pt-14 max-md:flex-col max-md:items-stretch">
     <button type="button" data-ex="YOGURT 40CUP A 2D" class="cursor-pointer py-2 font-semibold text-ink underline decoration-2 underline-offset-[0.25em] focus-visible:outline-3 focus-visible:outline-ink max-md:min-h-11 max-md:bg-ink max-md:px-3.5 max-md:text-left max-md:text-tomato max-md:no-underline">YOGURT 40CUP A 2D</button>
     <button type="button" data-ex="আলু ৫০০কেজি C" class="cursor-pointer py-2 font-bn font-semibold text-ink underline decoration-2 underline-offset-[0.25em] focus-visible:outline-3 focus-visible:outline-ink max-md:min-h-11 max-md:bg-ink max-md:px-3.5 max-md:text-left max-md:text-tomato max-md:no-underline">আলু ৫০০কেজি C</button>
@@ -118,12 +117,12 @@
 
 <section aria-labelledby="what-h" class="px-m pb-[clamp(120px,14vw,200px)]">
   <h2 id="what-h" class="sr-only">What Salvage does</h2>
-  <p data-reveal="0" class="m-0 max-w-[31em] text-[clamp(26px,3vw,36px)] leading-[1.22] font-medium tracking-[-0.01em] js:opacity-0 max-md:text-2xl max-md:leading-[1.3]">Farmers <span class="inline-block h-[1em] w-[1.9em] overflow-hidden rounded-[0.18em] align-[-0.12em] max-md:w-[1.5em]"><img class="size-full object-cover" src="assets/rural-farmer-with-a-cow-in-a.jpg" width="1400" height="923" alt="A farmer in a paddy field"></span> list in Bangla by SMS. Superstores <span class="inline-block h-[1em] w-[1.9em] overflow-hidden rounded-[0.18em] align-[-0.12em] max-md:w-[1.5em]"><img class="size-full object-cover" src="assets/vegetables-market-in-dhaka.jpg" width="1050" height="1400" alt="Bottle gourds tied up at a Dhaka market"></span> clear old stock. One van collects from many sellers <span class="inline-block h-[1em] w-[1.9em] overflow-hidden rounded-[0.18em] align-[-0.12em] max-md:w-[1.5em]"><img class="size-full object-cover" src="assets/naga-bazar-vegetables-morning.jpg" width="1400" height="1400" alt="Sellers weighing beans at a roadside market in Rajshahi"></span>. Every handover <span class="inline-block h-[1.1em] rounded-[0.18em] bg-ink px-[0.25em] align-[-0.1em] text-[0.9em] leading-[1.1em] font-extrabold tracking-[0.06em] text-lime font-stretch-extra-condensed">4719</span> is confirmed before a taka moves.</p>
+  <p data-reveal="0" class="m-0 max-w-[31em] text-[clamp(26px,3vw,36px)] leading-[1.22] font-medium tracking-[-0.01em] js:opacity-0 max-md:text-2xl max-md:leading-[1.3]">Farmers <span class="inline-block h-[1em] w-[1.9em] overflow-hidden rounded-[0.18em] align-[-0.12em] max-md:w-[1.5em]"><img class="size-full object-cover" src="assets/rural-farmer-with-a-cow-in-a.jpg" width="1400" height="923" alt="A farmer in a paddy field"></span> list in Bangla by SMS. Superstores <span class="inline-block h-[1em] w-[1.9em] overflow-hidden rounded-[0.18em] align-[-0.12em] max-md:w-[1.5em]"><img class="size-full object-cover" src="assets/vegetables-market-in-dhaka.jpg" width="1050" height="1400" alt="Bottle gourds tied up at a Dhaka market"></span> clear old stock. One van serves many sellers <span class="inline-block h-[1em] w-[1.9em] overflow-hidden rounded-[0.18em] align-[-0.12em] max-md:w-[1.5em]"><img class="size-full object-cover" src="assets/naga-bazar-vegetables-morning.jpg" width="1400" height="1400" alt="Sellers weighing beans at a roadside market in Rajshahi"></span>. Every handover <span class="inline-block h-[1.1em] rounded-[0.18em] bg-ink px-[0.25em] align-[-0.1em] text-[0.9em] leading-[1.1em] font-extrabold tracking-[0.06em] text-lime font-stretch-extra-condensed">4719</span> is confirmed before a taka moves.</p>
   <div class="mt-18 max-md:mt-12 md:grid md:grid-cols-12 md:gap-x-5">
     <figure data-reveal="0" class="m-0 js:opacity-0 md:col-span-5"><img class="aspect-4/3 w-full object-cover" src="assets/naga-bazar-vegetables-morning.jpg" width="1400" height="1400" alt="Two sellers weighing beans and gourds at a roadside market in Rajshahi"><figcaption class="mt-2 text-sm">Naga Bazar, Rajshahi, in the morning. Photo: NagaBazarRajshahi, CC BY-SA 4.0</figcaption></figure>
     <div data-reveal="1" class="grid content-end justify-items-start gap-6 js:opacity-0 max-md:mt-8 md:col-span-5 md:col-start-7">
       <p class="m-0 max-w-[42ch] text-lg">The prototype runs the whole loop in your browser: list, price, match, pick up, confirm and count the kilos saved. Nothing is sent anywhere.</p>
-      <a class="inline-flex min-h-13 items-center justify-center bg-lime px-6.5 font-semibold text-ink transition duration-150 hover:bg-ink hover:text-lime focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink active:scale-97" href="app.html">Try the prototype</a>
+      <a class="inline-flex min-h-13 items-center justify-center rounded-full bg-lime px-6.5 font-semibold text-ink transition duration-150 hover:bg-ink hover:text-lime focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink active:scale-97" href="app.html">Try the prototype</a>
     </div>
   </div>
 </section>
@@ -132,7 +131,7 @@
   <h2 id="cta-h" data-reveal="0" class="m-0 self-start text-[clamp(72px,13vw,230px)] leading-[0.9] font-extrabold tracking-[-0.01em] uppercase js:opacity-0 font-stretch-extra-condensed max-md:text-[17vw]">Full plates,<br>not full bins</h2>
   <div class="grid items-end gap-6 md:grid-cols-12 md:gap-x-5">
     <p data-reveal="1" class="m-0 text-xl js:opacity-0 max-md:text-[17px] md:col-span-5">Pick a role — farmer, shop, buyer or food bank — and walk one batch of food from listing to handover. No sign-up.</p>
-    <a data-reveal="2" class="inline-flex min-h-14 items-center justify-center bg-lime px-6.5 font-semibold text-ink transition duration-150 js:opacity-0 hover:bg-tomato hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-lime active:scale-97 max-md:text-[17px] md:col-span-3 md:col-start-10 md:justify-self-end" href="app.html">Open the app</a>
+    <a data-reveal="2" class="inline-flex min-h-14 items-center justify-center rounded-full bg-lime px-6.5 font-semibold text-ink transition duration-150 js:opacity-0 hover:bg-tomato hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-lime active:scale-97 max-md:text-[17px] md:col-span-3 md:col-start-10 md:justify-self-end" href="app.html">Open the app</a>
   </div>
 </section>
 
@@ -179,7 +178,7 @@ const ERR = { empty: 'Type a listing, for example TOMATO 300KG B.', food: 'Unkno
 const NEAR = { full: 'Discount shop, Mirpur · 3 km', markdown: 'Discount shop, Mirpur · 3 km', processor: 'Sauce and pickle maker · 6 km', restaurant: 'Restaurant kitchen, Dhanmondi · 2 km', foodbank: 'Food bank, Mohammadpur · 4 km' };
 function render() {
   const r = parseSms(smsIn.value);
-  if (!r.ok) { answer.innerHTML = `<div class="py-3.5">${ERR[r.error]}</div>`; return; }
+  if (!r.ok) { answer.innerHTML = `<div class="py-2">${ERR[r.error]}</div>`; return; }
   const f = FOODS[r.food], step = ladderStep(r.hours), p = pricePerUnit(r.food, r.grade, r.hours);
   const rows = [
     ['Listed', `${f.en} <span class="font-bn">(${f.bn})</span> · ${r.qty} ${f.unit} · grade ${r.grade}`],
@@ -187,7 +186,7 @@ function render() {
     ['Price now', p ? `Tk ${p}/${f.unit} · Tk ${(p * r.qty).toLocaleString('en-IN')} total` : 'Free, donated'],
     ['Alert sent to', NEAR[step.id] + ' (sample)'],
   ];
-  answer.innerHTML = rows.map(([k, v]) => `<div class="grid grid-cols-[9.5em_1fr] gap-3 border-b border-[#eee] py-3 last:border-b-0 max-md:grid-cols-[7.5em_1fr]"><b class="font-semibold">${k}</b><span>${v}</span></div>`).join('');
+  answer.innerHTML = rows.map(([k, v]) => `<div class="grid grid-cols-[9.5em_1fr] gap-3 py-2 max-md:grid-cols-[7.5em_1fr]"><b class="font-semibold">${k}</b><span>${v}</span></div>`).join('');
 }
 smsIn.addEventListener('input', render);
 document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { smsIn.value = b.dataset.ex; render(); smsIn.focus(); }));
@@ -198,10 +197,8 @@ const show = () => document.documentElement.classList.remove('js');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) show();
 else import('https://cdn.jsdelivr.net/npm/motion@12/+esm').then(({ animate, inView, scroll, stagger }) => {
   const out = [0.22, 1, 0.36, 1];
-  animate('[data-line]', { y: ['105%', 0], opacity: [1, 1] }, { duration: 0.9, ease: out, delay: stagger(0.11, { startDelay: 0.15 }) });
-  animate('[data-slot] img', { scale: [1.25, 1] }, { duration: 1.6, ease: [0.33, 1, 0.68, 1], delay: 0.3 });
-  animate('[data-rise]', { opacity: [0, 1], y: [18, 0] }, { duration: 0.7, ease: out, delay: 0.7 });
-  animate('[data-chip]', { opacity: [0, 1], y: [20, 0] }, { duration: 0.7, ease: out, delay: stagger(0.09, { startDelay: 0.9 }) });
+  animate('[data-rise]', { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: out, delay: stagger(0.09, { startDelay: 0.1 }) });
+  animate('[data-chip]', { opacity: [0, 1], y: [24, 0] }, { duration: 0.9, ease: out, delay: 0.35 });
   inView('[data-reveal]', el => { animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: out, delay: el.dataset.reveal * 0.08 }); }, { margin: '0px 0px -10% 0px', amount: 0.1 });
   scroll(animate('[data-drift]', { scale: [1.12, 1.12], y: ['-3%', '3%'] }, { ease: 'linear' }), { target: document.querySelector('[data-band]'), offset: ['start end', 'end start'] });
 }).catch(show);
