@@ -21,6 +21,15 @@ Salvage is a Bangla app and SMS service. It sells surplus and near-expiry food t
 | `Salvage_404_hunger_AM26-0365.pdf` | The same deck as a PDF, for submission. |
 | `slide-plan.md` | The working plan: all data and sources, feature details, edge cases, security risks and open questions. |
 | `README.md` | This file. |
+| `docs/` | The clickable frontend prototype (landing page + phone app). No backend: data lives in the browser's localStorage. Served by GitHub Pages. |
+| `tests/logic.test.mjs` | Self-check for the pricing ladder, SMS parser and matching. Run `node tests/logic.test.mjs`. |
+
+## Live prototype
+
+- Landing page: https://ironman-blip.github.io/Salvage/
+- App: https://ironman-blip.github.io/Salvage/app.html
+
+Pick a role (farmer, superstore, processor, restaurant, food bank), list food by form or simulated SMS, use the demo clock to move time forward, accept as a buyer, confirm the handover code and see the impact page. English and Bangla. SMS, voice, payments and buyers are simulated.
 
 ## The problem
 

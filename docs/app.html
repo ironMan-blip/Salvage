@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Salvage app — prototype</title>
+<meta name="description" content="Clickable prototype of the Salvage app: list surplus food, watch the price fall with time, match a buyer, confirm the handover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tomato: #ff6b3d; --ink: #0a0a0a; --lime: #def915; --paper: #fff8f4; --card: #ffffff; --soft: #f3e9e3; --muted: #5b4a42;
+  --ok: #1f7a3a; --bad: #b3261e;
+  --font: 'Archivo', 'Hind Siliguri', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--tomato); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.45; }
+:lang(bn) body, [lang=bn] { font-family: 'Hind Siliguri', var(--font); }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.shell { display: grid; grid-template-columns: 1fr minmax(0, 440px) 1fr; min-height: 100%; }
+.aside { padding: 32px; align-self: center; max-width: 360px; justify-self: end; }
+.aside h1 { font-weight: 800; font-stretch: 62%; text-transform: uppercase; font-size: 56px; line-height: 0.9; margin: 0 0 16px; }
+.aside p { margin: 0 0 12px; }
+.app { background: var(--paper); min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+@media (max-width: 900px) { .shell { display: block; } .aside { display: none; } }
+
+.bar { background: var(--ink); color: #fff; padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 5; }
+.bar .wm { font-weight: 800; font-stretch: 62%; text-transform: uppercase; font-size: 24px; text-decoration: none; letter-spacing: 0.01em; }
+.bar .sp { flex: 1; }
+.pill { background: #262626; color: #fff; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.pill.on { background: var(--lime); color: var(--ink); }
+
+.clock { background: #1b1b1b; color: #fff; display: flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 14px; position: sticky; top: 60px; z-index: 4; }
+.clock b { color: var(--lime); font-weight: 800; font-stretch: 62%; font-size: 20px; }
+.clock .sp { flex: 1; }
+
+main { flex: 1; padding: 20px 16px 110px; }
+h2.title { font-weight: 800; font-stretch: 62%; text-transform: uppercase; font-size: 40px; line-height: 0.95; margin: 4px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 0 rgba(0,0,0,0.06); }
+a.card { display: block; text-decoration: none; transition: transform 140ms var(--ease); }
+a.card:active { transform: scale(0.985); }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.big { font-weight: 800; font-stretch: 62%; font-size: 30px; line-height: 1; }
+.huge { font-weight: 800; font-stretch: 62%; font-size: 64px; line-height: 0.9; letter-spacing: 0.04em; }
+.meta { color: var(--muted); font-size: 14px; }
+.tag { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; background: var(--soft); }
+.tag.full { background: #e6f4ea; } .tag.markdown { background: #fff1c2; } .tag.processor { background: #ffe0d3; }
+.tag.restaurant { background: #ffd0e0; } .tag.foodbank { background: #dbe8ff; } .tag.compost { background: #e2dcd8; }
+.tag.st { background: var(--ink); color: #fff; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 17px; cursor: pointer; text-decoration: none; transition: transform 140ms var(--ease), background-color 180ms ease; margin-top: 10px; }
+.btn:active { transform: scale(0.98); }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn.ghost { background: var(--soft); }
+.btn.bad { background: #ffe1dd; color: var(--bad); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+.in { width: 100%; min-height: 48px; border: 2px solid #e5d8d0; border-radius: 10px; padding: 10px 12px; background: #fff; font-size: 17px; }
+.in:focus { border-color: var(--ink); outline: none; }
+.seg { display: grid; grid-auto-flow: column; gap: 6px; }
+.seg button { min-height: 46px; border: 2px solid #e5d8d0; background: #fff; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.hint { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.err { color: var(--bad); font-weight: 600; }
+
+.ladder { list-style: none; margin: 0; padding: 0; }
+.ladder li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; color: var(--muted); }
+.ladder li::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #e5d8d0; }
+.ladder li.past { text-decoration: line-through; }
+.ladder li.now { color: var(--ink); font-weight: 700; }
+.ladder li.now::before { background: var(--tomato); box-shadow: 0 0 0 4px #ffd8ca; }
+
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { padding: 6px 0 6px 28px; position: relative; color: var(--muted); }
+.steps li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #cdbdb3; }
+.steps li.done { color: var(--ink); }
+.steps li.done::before { background: var(--ok); border-color: var(--ok); }
+
+.roles { display: grid; gap: 10px; }
+.role { text-align: left; border: 0; background: var(--card); border-radius: 14px; padding: 16px; cursor: pointer; display: grid; gap: 2px; transition: transform 140ms var(--ease); }
+.role:active { transform: scale(0.985); }
+.role b { font-size: 19px; }
+
+.phone { background: #ece3dd; border-radius: 16px; padding: 12px; min-height: 320px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 82%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; word-break: break-word; font-size: 15px; }
+.msg.me { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.msg.sv { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; }
+.compose { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 10px; }
+.compose .in { text-transform: uppercase; }
+.compose .btn { width: auto; padding: 0 16px; margin: 0; }
+
+.stat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat .card { margin: 0; }
+.barrow { display: grid; grid-template-columns: 96px 1fr 56px; gap: 8px; align-items: center; font-size: 14px; margin: 6px 0; }
+.barrow .track { background: var(--soft); height: 12px; border-radius: 6px; overflow: hidden; }
+.barrow .fill { background: var(--tomato); height: 100%; transform-origin: left; animation: grow 700ms var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+nav.tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 440px); background: var(--ink); display: grid; grid-auto-flow: column; padding-bottom: env(safe-area-inset-bottom); z-index: 6; }
+nav.tabs a { color: #bbb; text-decoration: none; text-align: center; padding: 12px 4px; min-height: 56px; font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+nav.tabs a[aria-current=page] { color: var(--lime); }
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 240ms var(--ease); z-index: 9; max-width: 400px; width: calc(100% - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.view { animation: in 320ms var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .view, .barrow .fill { animation: none; } .toast { transition: none; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="aside">
+    <h1>Salvage app prototype</h1>
+    <p>This is the phone app, shown at phone width. Pick a role, then use the demo clock to move time forward and watch the price fall down the rescue ladder.</p>
+    <p>Everything runs in your browser and is saved only on this device. No real SMS, payments or accounts.</p>
+    <p><a href="index.html">Back to the landing page</a></p>
+  </div>
+  <div class="app">
+    <header class="bar">
+      <a class="wm" href="#/">Salvage</a>
+      <span class="sp"></span>
+      <button class="pill" id="langBtn" type="button"></button>
+      <a class="pill" href="#/" id="roleBtn" style="text-decoration:none;display:inline-flex;align-items:center"></a>
+    </header>
+    <div class="clock" id="clock" hidden></div>
+    <main id="main" tabindex="-1"></main>
+    <nav class="tabs" id="tabs" hidden aria-label="App"></nav>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { FOODS, LADDER, GRADE, ladderStep, pricePerUnit, parseSms, bestMatch, CO2_PER_KG } from './logic.js';
+
+// ---------- data ----------
+const BUYERS = [
+  { id: 'b1', type: 'processor',  en: 'Sauce & pickle maker', bn: 'সস ও আচার কারখানা', area: 'Bogura Sadar', km: 6 },
+  { id: 'b2', type: 'processor',  en: 'Dried-food maker',     bn: 'শুকনো খাবার কারখানা', area: 'Gazipur', km: 14 },
+  { id: 'b3', type: 'restaurant', en: 'Restaurant kitchen',   bn: 'রেস্তোরাঁর রান্নাঘর', area: 'Dhanmondi', km: 2 },
+  { id: 'b4', type: 'shop',       en: 'Discount shop',        bn: 'ছাড়ের দোকান', area: 'Mirpur', km: 3 },
+  { id: 'b5', type: 'foodbank',   en: 'Food bank',            bn: 'ফুড ব্যাংক', area: 'Mohammadpur', km: 4 },
+];
+const ROLES = {
+  farmer:     { kind: 'seller', en: 'Farmer',          bn: 'কৃষক',            area: 'Shibganj, Bogura', who: { en: 'Lists crops by app or SMS', bn: 'অ্যাপ বা SMS-এ ফসল তালিকা করেন' } },
+  shop:       { kind: 'seller', en: 'Superstore',      bn: 'সুপারশপ',          area: 'Gulshan, Dhaka',   who: { en: 'Clears near-expiry stock', bn: 'মেয়াদ শেষের কাছাকাছি পণ্য বিক্রি' } },
+  processor:  { kind: 'buyer',  buyer: 'b1', en: 'Processor',  bn: 'প্রক্রিয়াকারী', who: { en: 'Sauce, pickle and drying', bn: 'সস, আচার ও শুকানো' } },
+  restaurant: { kind: 'buyer',  buyer: 'b3', en: 'Restaurant', bn: 'রেস্তোরাঁ',     who: { en: 'Buys food with hours left', bn: 'কয়েক ঘণ্টা বাকি খাবার কেনে' } },
+  bank:       { kind: 'buyer',  buyer: 'b5', en: 'Food bank / NGO', bn: 'ফুড ব্যাংক / এনজিও', who: { en: 'Takes free donations', bn: 'বিনামূল্যে দান গ্রহণ' } },
+};
+const KG_PER = { kg: 1, cup: 0.1, pack: 0.4 };
+const FEE = 0.10; // shortcut: flat 10% sale fee, the team still has to settle 8–12%.
+
+const T = {
+  en: {
+    lang: 'বাংলা', switchRole: 'Role', pick: 'Who are you?', pickSub: 'Pick a role to try the app. You can switch at any time.',
+    clock: 'Demo clock', plus6: '+6 h', reset: 'Reset demo', myFood: 'My food', newL: 'New', sms: 'SMS', impact: 'Impact', alerts: 'Alerts',
+    homeSeller: 'My food', homeSellerSub: 'Your listings. The price falls as the use-by time gets closer.',
+    homeBuyer: 'Food near you', homeBuyerSub: 'Alerts for food that fits you, nearest first. You see the area, not the exact farm, until you accept.',
+    noAlerts: 'No food for you right now. Move the demo clock forward: food reaches restaurants at 12 h left and food banks at 4 h.',
+    myPickups: 'My pickups', none: 'Nothing yet.', hLeft: 'h left', pastUse: 'past use-by', perUnit: '/', total: 'total', free: 'Free',
+    newTitle: 'List food', newSub: 'Tell us what you have. Buyers nearby get an alert.', food: 'Food', qty: 'Amount', grade: 'Grade', hours: 'Hours until use-by',
+    gradeHint: 'A: market quality. B: small marks. C: for processing only.', create: 'List it', priceNow: 'Price now', ladder: 'Rescue ladder',
+    status: 'Status', st_listed: 'Listed', st_pickup: 'Pickup booked', st_paid: 'Paid', st_donated: 'Donated', st_rejected: 'Rejected', st_compost: 'Compost',
+    alertSent: 'Alert sent to', noMatch: 'No buyer for this step yet. It moves down the ladder as time passes.',
+    code: 'Handover code', codeHint: 'Give this code to the driver at pickup. Payment waits until the buyer accepts the food.',
+    pickupAt: 'Shared van', van: 'Van V-12, tomorrow 7:00, 3 stops on the route',
+    accept: 'Accept and book pickup', acceptDon: 'Accept donation and book pickup', cancel: 'Cancel listing',
+    receive: 'Receive the food', enterCode: 'Handover code from the seller', codeDemo: 'Demo: the code is', okFood: 'Food is good — accept and pay',
+    reject: 'Reject', reason: 'Reason', r_spoiled: 'Spoiled', r_grade: 'Wrong grade', r_weight: 'Short weight', wrongCode: 'That code does not match.',
+    paidMsg: 'paid by bKash (simulated)', sellerGets: 'Seller receives', fee: 'Salvage fee (10%)', buyerPays: 'Buyer pays',
+    compostMsg: 'Past its use-by time. Sent to animal feed or compost — never sold or donated.',
+    rejectedMsg: 'The buyer rejected this food. The seller is not paid.',
+    seller: 'Seller', area: 'Area', dist: 'Distance', smsTitle: 'List by SMS', smsSub: 'Works on any phone. Send: FOOD AMOUNT GRADE (time left optional).',
+    smsPh: 'TOMATO 300KG B', send: 'Send', voice: 'Speak', listening: 'Listening…',
+    smsOk: (r, ref, p) => `Listed ${r.qty} ${r.unit} ${r.food}, grade ${r.grade}. Price now ${p}. Ref ${ref}. We will SMS you when a buyer accepts.`,
+    smsErr: { empty: 'Send: FOOD AMOUNT GRADE, e.g. TOMATO 300KG B', food: 'Food not known. Try TOMATO, POTATO, BRINJAL, GOURD, CHILLI, BEANS, MANGO, YOGURT, BREAD.', qty: 'Add the amount, e.g. 300KG or 40CUP.', hours: 'Time left must be 1 hour to 30 days, e.g. 2D or 10H.' },
+    impTitle: 'Food saved', impSub: 'Counted only when both sides confirm the handover.', kg: 'kg saved', co2: 'kg CO₂e avoided', before: 'sold or given before use-by', pickupH: 'avg hours to pickup',
+    byStep: 'Where the food went', report: 'Print impact report', co2Note: 'CO₂ uses one flat factor of 2.5 kg per kg of food for now.',
+    sample: 'Sample data', created: 'Listed. Buyers nearby were alerted.', booked: 'Pickup booked. The seller gets the handover code.',
+    paidT: 'Payment released.', rejT: 'Food rejected. No payment.', moved: 'Time moved 6 hours.', resetT: 'Demo reset.',
+    you: 'you',
+  },
+  bn: {
+    lang: 'English', switchRole: 'ভূমিকা', pick: 'আপনি কে?', pickSub: 'অ্যাপটি দেখতে একটি ভূমিকা বেছে নিন। যেকোনো সময় বদলাতে পারবেন।',
+    clock: 'ডেমো ঘড়ি', plus6: '+৬ ঘ', reset: 'ডেমো রিসেট', myFood: 'আমার খাবার', newL: 'নতুন', sms: 'SMS', impact: 'প্রভাব', alerts: 'সতর্কবার্তা',
+    homeSeller: 'আমার খাবার', homeSellerSub: 'আপনার তালিকা। মেয়াদ যত কাছে আসে, দাম তত কমে।',
+    homeBuyer: 'কাছের খাবার', homeBuyerSub: 'আপনার উপযোগী খাবার, সবচেয়ে কাছেরটা আগে। গ্রহণের আগে শুধু এলাকা দেখাবে।',
+    noAlerts: 'এখন আপনার জন্য খাবার নেই। ডেমো ঘড়ি এগিয়ে দিন: ১২ ঘণ্টা বাকি থাকলে রেস্তোরাঁ, ৪ ঘণ্টায় ফুড ব্যাংক।',
+    myPickups: 'আমার পিকআপ', none: 'এখনো কিছু নেই।', hLeft: 'ঘ বাকি', pastUse: 'মেয়াদ শেষ', perUnit: '/', total: 'মোট', free: 'বিনামূল্যে',
+    newTitle: 'খাবার তালিকা', newSub: 'কী আছে জানান। কাছের ক্রেতারা সতর্কবার্তা পাবেন।', food: 'খাবার', qty: 'পরিমাণ', grade: 'গ্রেড', hours: 'মেয়াদ শেষ হতে কত ঘণ্টা',
+    gradeHint: 'A: বাজারের মান। B: সামান্য দাগ। C: শুধু প্রক্রিয়াজাতের জন্য।', create: 'তালিকা করুন', priceNow: 'এখনকার দাম', ladder: 'উদ্ধারের ধাপ',
+    status: 'অবস্থা', st_listed: 'তালিকাভুক্ত', st_pickup: 'পিকআপ বুক', st_paid: 'পরিশোধিত', st_donated: 'দান করা', st_rejected: 'বাতিল', st_compost: 'কম্পোস্ট',
+    alertSent: 'সতর্কবার্তা পাঠানো হয়েছে', noMatch: 'এই ধাপে এখনো ক্রেতা নেই। সময়ের সাথে খাবার পরের ধাপে যাবে।',
+    code: 'হস্তান্তর কোড', codeHint: 'পিকআপে চালককে এই কোড দিন। ক্রেতা খাবার গ্রহণ করলে তবেই টাকা।',
+    pickupAt: 'শেয়ার্ড ভ্যান', van: 'ভ্যান V-12, আগামীকাল ৭:০০, রুটে ৩টি স্টপ',
+    accept: 'গ্রহণ করে পিকআপ বুক করুন', acceptDon: 'দান গ্রহণ করে পিকআপ বুক করুন', cancel: 'তালিকা বাতিল',
+    receive: 'খাবার গ্রহণ', enterCode: 'বিক্রেতার হস্তান্তর কোড', codeDemo: 'ডেমো: কোডটি হলো', okFood: 'খাবার ভালো — গ্রহণ ও পরিশোধ',
+    reject: 'বাতিল', reason: 'কারণ', r_spoiled: 'নষ্ট', r_grade: 'ভুল গ্রেড', r_weight: 'ওজন কম', wrongCode: 'কোড মেলেনি।',
+    paidMsg: 'বিকাশে পরিশোধিত (সিমুলেটেড)', sellerGets: 'বিক্রেতা পাবেন', fee: 'সালভেজ ফি (১০%)', buyerPays: 'ক্রেতা দেবেন',
+    compostMsg: 'মেয়াদ শেষ। পশুখাদ্য বা কম্পোস্টে পাঠানো হয়েছে — কখনো বিক্রি বা দান নয়।',
+    rejectedMsg: 'ক্রেতা খাবারটি বাতিল করেছেন। বিক্রেতা টাকা পাবেন না।',
+    seller: 'বিক্রেতা', area: 'এলাকা', dist: 'দূরত্ব', smsTitle: 'SMS-এ তালিকা', smsSub: 'যেকোনো ফোনে চলে। পাঠান: খাবার পরিমাণ গ্রেড (বাকি সময় ঐচ্ছিক)।',
+    smsPh: 'টমেটো ৩০০কেজি B', send: 'পাঠান', voice: 'বলুন', listening: 'শুনছি…',
+    smsOk: (r, ref, p) => `তালিকাভুক্ত: ${r.food} ${r.qty} ${r.unit}, গ্রেড ${r.grade}। এখনকার দাম ${p}। রেফ ${ref}। ক্রেতা গ্রহণ করলে SMS পাবেন।`,
+    smsErr: { empty: 'পাঠান: খাবার পরিমাণ গ্রেড, যেমন টমেটো ৩০০কেজি B', food: 'খাবারটি চেনা নয়। চেষ্টা করুন: টমেটো, আলু, বেগুন, লাউ, মরিচ, শিম, আম, দই, পাউরুটি।', qty: 'পরিমাণ লিখুন, যেমন ৩০০কেজি।', hours: 'বাকি সময় ১ ঘণ্টা থেকে ৩০ দিন, যেমন 2D বা 10H।' },
+    impTitle: 'বাঁচানো খাবার', impSub: 'দুই পক্ষ হস্তান্তর নিশ্চিত করলেই গণনা হয়।', kg: 'কেজি বাঁচানো', co2: 'কেজি CO₂e কম', before: 'মেয়াদের আগে বিক্রি বা দান', pickupH: 'পিকআপে গড় ঘণ্টা',
+    byStep: 'খাবার কোথায় গেল', report: 'প্রভাব রিপোর্ট প্রিন্ট', co2Note: 'CO₂ এখন প্রতি কেজিতে ২.৫ কেজির একটি গড় ধরে হিসাব।',
+    sample: 'নমুনা ডেটা', created: 'তালিকাভুক্ত। কাছের ক্রেতাদের জানানো হয়েছে।', booked: 'পিকআপ বুক হয়েছে। বিক্রেতা হস্তান্তর কোড পাবেন।',
+    paidT: 'টাকা ছাড় হয়েছে।', rejT: 'খাবার বাতিল। কোনো পরিশোধ নয়।', moved: 'সময় ৬ ঘণ্টা এগোল।', resetT: 'ডেমো রিসেট হয়েছে।',
+    you: 'আপনি',
+  },
+};
+
+// ---------- state (localStorage only) ----------
+const KEY = 'salvage-proto-v1';
+function seed() {
+  return {
+    lang: 'en', role: null, clock: 0, next: 1046,
+    listings: [
+      mk(1040, 'tomato', 300, 'B', 60, 'sms', 'farmer'),
+      mk(1041, 'yogurt', 40, 'A', 40, 'app', 'shop'),
+      mk(1042, 'brinjal', 80, 'C', 10, 'sms', 'farmer'),
+      { ...mk(1043, 'potato', 500, 'B', 30, 'sms', 'farmer'), status: 'paid', buyerId: 'b1', price: 18, createdAt: -40, pickedAt: -22, code: '3301' },
+      { ...mk(1044, 'bread', 60, 'A', 3, 'app', 'shop'), status: 'donated', buyerId: 'b5', price: 0, createdAt: -10, pickedAt: -7, code: '8812' },
+      { ...mk(1045, 'mango', 120, 'B', 20, 'sms', 'farmer'), status: 'paid', buyerId: 'b3', price: 43, createdAt: -30, pickedAt: -14, code: '5520' },
+    ],
+    sms: [],
+  };
+  function mk(n, food, qty, grade, hours, channel, by) {
+    return { id: 'S-' + n, food, qty, grade, useBy: hours, channel, by, status: 'listed', createdAt: 0, sample: true };
+  }
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { S = seed(); }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+// ---------- helpers ----------
+const t = k => T[S.lang][k];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const name = o => o[S.lang] || o.en;
+const left = l => l.useBy - S.clock;
+const tk = n => 'Tk ' + Math.round(n).toLocaleString('en-IN');
+const role = () => ROLES[S.role];
+const me = () => role()?.buyer && BUYERS.find(b => b.id === role().buyer);
+const buyerById = id => BUYERS.find(b => b.id === id);
+const sellerArea = l => ROLES[l.by]?.area || '';
+const unitLbl = f => FOODS[f].unit;
+const priceLbl = (l, p, unit) => ['compost', 'rejected'].includes(l.status) ? '—' : p ? tk(p) + (unit || '') : t('free');
+function priceOf(l) { return l.status === 'listed' ? pricePerUnit(l.food, l.grade, left(l)) : l.price; }
+
+// Listings past use-by are never sold: move them to compost. Match the rest to the nearest fitting buyer.
+function tick() {
+  for (const l of S.listings) {
+    if (l.status === 'listed' && left(l) <= 0) l.status = 'compost';
+    if (l.status === 'listed') l.alertedTo = bestMatch(BUYERS, left(l))?.id || null;
+  }
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2400);
+}
+function newListing(food, qty, grade, hours, channel) {
+  const l = { id: 'S-' + S.next++, food, qty, grade, useBy: S.clock + hours, channel, by: S.role, status: 'listed', createdAt: S.clock };
+  S.listings.unshift(l); tick(); save();
+  return l;
+}
+
+// ---------- views ----------
+function stepTag(l) {
+  const st = l.status === 'listed' ? ladderStep(left(l)) : null;
+  return st ? `<span class="tag ${st.id}">${name(st)}${st.off && st.off < 100 ? ' −' + st.off + '%' : ''}</span>` : `<span class="tag st">${t('st_' + l.status)}</span>`;
+}
+function listCard(l) {
+  const f = FOODS[l.food], h = left(l), p = priceOf(l);
+  return `<a class="card" href="#/l/${l.id}">
+    <div class="row"><b style="font-size:18px">${name(f)} · ${l.qty} ${f.unit}</b>${stepTag(l)}</div>
+    <div class="row" style="margin-top:8px"><span class="big">${priceLbl(l, p, '<span class="meta">/' + f.unit + '</span>')}</span>
+    <span class="meta">${l.status === 'listed' ? (h > 0 ? h + ' ' + t('hLeft') : t('pastUse')) : l.id} · ${t('grade')} ${l.grade}</span></div>
+    <div class="meta" style="margin-top:6px">${esc(sellerArea(l))}${l.sample ? ' · ' + t('sample') : ''}</div>
+  </a>`;
+}
+
+const views = {
+  roles() {
+    return `<h2 class="title">${t('pick')}</h2><p class="sub">${t('pickSub')}</p>
+    <div class="roles">${Object.entries(ROLES).map(([k, r]) => `<button class="role" type="button" data-role="${k}"><b>${name(r)}</b><span class="meta">${name(r.who)}</span></button>`).join('')}</div>`;
+  },
+  home() {
+    if (role().kind === 'seller') {
+      const mine = S.listings.filter(l => l.by === S.role);
+      return `<h2 class="title">${t('homeSeller')}</h2><p class="sub">${t('homeSellerSub')}</p>
+      ${mine.map(listCard).join('') || `<p>${t('none')}</p>`}
+      <a class="btn" href="#/new">${t('newTitle')}</a><a class="btn ghost" href="#/sms">${t('smsTitle')}</a>`;
+    }
+    const b = me();
+    const open = S.listings.filter(l => l.status === 'listed' && ladderStep(left(l)).buyers.includes(b.type));
+    const mine = S.listings.filter(l => l.buyerId === b.id);
+    return `<h2 class="title">${t('homeBuyer')}</h2><p class="sub">${name(b)}, ${b.area}. ${t('homeBuyerSub')}</p>
+      ${open.map(listCard).join('') || `<div class="card">${t('noAlerts')}</div>`}
+      <h2 class="title" style="font-size:30px;margin-top:28px">${t('myPickups')}</h2>
+      ${mine.map(listCard).join('') || `<p>${t('none')}</p>`}`;
+  },
+  new() {
+    const opts = Object.entries(FOODS).map(([k, f]) => `<option value="${k}">${name(f)} (${f.unit})</option>`).join('');
+    const def = S.role === 'shop' ? 'yogurt' : 'tomato';
+    return `<h2 class="title">${t('newTitle')}</h2><p class="sub">${t('newSub')}</p>
+    <form id="newForm" class="card" novalidate>
+      <label class="f" for="nf">${t('food')}</label><select class="in" id="nf" name="food">${opts}</select>
+      <label class="f" for="nq">${t('qty')}</label><input class="in" id="nq" name="qty" type="number" inputmode="decimal" min="1" max="100000" required value="${S.role === 'shop' ? 40 : 300}">
+      <span class="f" id="ngl">${t('grade')}</span>
+      <div class="seg" role="group" aria-labelledby="ngl">${Object.keys(GRADE).map(g => `<button type="button" data-g="${g}" aria-pressed="${g === 'B'}">${g}</button>`).join('')}</div>
+      <p class="hint">${t('gradeHint')}</p>
+      <label class="f" for="nh">${t('hours')}</label><input class="in" id="nh" name="hours" type="number" inputmode="numeric" min="1" max="720" required value="${S.role === 'shop' ? 48 : 72}">
+      <div class="card" style="background:var(--soft);margin:16px 0 0"><div class="row"><span>${t('priceNow')}</span><b class="big" id="prev"></b></div><div class="meta" id="prevStep"></div></div>
+      <p class="err" id="nerr" role="alert"></p>
+      <button class="btn" type="submit">${t('create')}</button>
+    </form>`.replace(`value="${def}"`, `value="${def}" selected`);
+  },
+  sms() {
+    const ex = S.lang === 'bn' ? ['টমেটো ৩০০কেজি B', 'দই ৪০কাপ A 2D'] : ['TOMATO 300KG B', 'YOGURT 40CUP A 2D', 'BRINJAL 80KG C 10H'];
+    const voice = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
+    return `<h2 class="title">${t('smsTitle')}</h2><p class="sub">${t('smsSub')}</p>
+    <div class="phone" id="thread" aria-live="polite">${S.sms.map(m => `<div class="msg ${m.me ? 'me' : 'sv'}">${esc(m.text)}</div>`).join('')}</div>
+    <form class="compose" id="smsForm">
+      <label class="vh" for="smsIn">SMS</label>
+      <input class="in" id="smsIn" placeholder="${t('smsPh')}" autocomplete="off" maxlength="60">
+      ${voice ? `<button class="btn ghost" type="button" id="voiceBtn">${t('voice')}</button>` : '<span></span>'}
+      <button class="btn dark" type="submit">${t('send')}</button>
+    </form>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${ex.map(e => `<button class="pill" type="button" data-ex="${esc(e)}" style="background:var(--soft);color:var(--ink)">${esc(e)}</button>`).join('')}</div>`;
+  },
+  l(id) {
+    const l = S.listings.find(x => x.id === id);
+    if (!l) return `<p>Not found.</p><a class="btn" href="#/home">Back</a>`;
+    const f = FOODS[l.food], h = left(l), p = priceOf(l), step = ladderStep(h);
+    const isSeller = role().kind === 'seller', b = me();
+    const buyer = buyerById(l.buyerId), alerted = buyerById(l.alertedTo);
+    const head = `<a href="#/home" class="meta">← ${t(isSeller ? 'myFood' : 'alerts')}</a>
+      <h2 class="title" style="margin-top:10px">${name(f)} · ${l.qty} ${f.unit}</h2>
+      <p class="sub">${l.id} · ${t('grade')} ${l.grade} · ${l.channel.toUpperCase()} · ${t('area')}: ${esc(sellerArea(l))}${!isSeller && b ? ' · ' + t('dist') + ' ' + b.km + ' km' : ''}</p>
+      <div class="card"><div class="row"><span>${t('priceNow')}</span>${stepTag(l)}</div>
+      <div class="row" style="margin-top:8px"><span class="huge" style="font-size:48px">${priceLbl(l, p)}</span><span class="meta">${p && priceLbl(l, p) !== '—' ? tk(p * l.qty) + ' ' + t('total') : ''}</span></div>
+      ${l.status === 'listed' ? `<div class="meta" style="margin-top:6px">${h} ${t('hLeft')}</div>` : ''}</div>`;
+    const ladder = `<div class="card"><b>${t('ladder')}</b><ol class="ladder">${LADDER.map((s, i) => {
+      const cur = l.status === 'listed' ? step : (l.status === 'compost' ? LADDER[5] : null);
+      const ci = cur ? LADDER.indexOf(cur) : -1;
+      return `<li class="${cur === s ? 'now' : i < ci ? 'past' : ''}"><span>${name(s)}</span><span class="meta">${s.min === -Infinity ? '0 h' : '≥ ' + s.min + ' h'}${s.off ? ' · −' + s.off + '%' : ''}</span></li>`;
+    }).join('')}</ol></div>`;
+    const order = ['listed', 'pickup', 'paid'];
+    const at = l.status === 'donated' ? 2 : order.indexOf(l.status);
+    const timeline = ['rejected', 'compost'].includes(l.status) ? '' :
+      `<div class="card"><b>${t('status')}</b><ol class="steps">${['st_listed', 'st_pickup', l.status === 'donated' ? 'st_donated' : 'st_paid'].map((k, i) => `<li class="${i <= at ? 'done' : ''}">${t(k)}</li>`).join('')}</ol></div>`;
+
+    let act = '';
+    if (l.status === 'listed' && isSeller) {
+      act = `<div class="card">${alerted ? `${t('alertSent')}: <b>${name(alerted)}</b>, ${alerted.area} · ${alerted.km} km` : t('noMatch')}</div>
+        <button class="btn bad" type="button" data-act="cancel">${t('cancel')}</button>`;
+    } else if (l.status === 'listed' && b && step.buyers.includes(b.type)) {
+      act = `<button class="btn" type="button" data-act="accept">${b.type === 'foodbank' ? t('acceptDon') : t('accept')}</button>`;
+    } else if (l.status === 'pickup') {
+      act = `<div class="card"><b>${t('pickupAt')}</b><div>${t('van')}</div><div class="meta">${buyer ? name(buyer) + ', ' + buyer.area : ''}</div></div>`;
+      if (isSeller) act += `<div class="card"><div class="meta">${t('code')}</div><div class="huge">${l.code}</div><p class="hint">${t('codeHint')}</p></div>`;
+      else if (b && l.buyerId === b.id) act += `<form class="card" id="recvForm" novalidate><b>${t('receive')}</b>
+          <label class="f" for="rc">${t('enterCode')}</label><input class="in" id="rc" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:28px;letter-spacing:.3em">
+          <p class="hint">${t('codeDemo')} ${l.code}</p><p class="err" id="rerr" role="alert"></p>
+          <button class="btn" type="submit">${t('okFood')}</button>
+          <label class="f" for="rr">${t('reason')}</label><select class="in" id="rr"><option value="spoiled">${t('r_spoiled')}</option><option value="grade">${t('r_grade')}</option><option value="weight">${t('r_weight')}</option></select>
+          <button class="btn bad" type="button" data-act="reject">${t('reject')}</button></form>`;
+    } else if (l.status === 'paid' || l.status === 'donated') {
+      const gross = l.price * l.qty, fee = Math.round(gross * FEE);
+      act = l.status === 'paid' ? `<div class="card"><b>${tk(gross - fee)} ${t('paidMsg')}</b>
+          <div class="row meta" style="margin-top:8px"><span>${t('buyerPays')}</span><span>${tk(gross)}</span></div>
+          <div class="row meta"><span>${t('fee')}</span><span>− ${tk(fee)}</span></div>
+          <div class="row"><b>${t('sellerGets')}</b><b>${tk(gross - fee)}</b></div></div>`
+        : `<div class="card"><b>${t('st_donated')}</b> → ${buyer ? name(buyer) : ''}</div>`;
+    } else if (l.status === 'compost') act = `<div class="card">${t('compostMsg')}</div>`;
+    else if (l.status === 'rejected') act = `<div class="card"><b>${t('rejectedMsg')}</b><div class="meta">${t('reason')}: ${t('r_' + l.reason)}</div></div>`;
+    return head + act + timeline + ladder;
+  },
+  impact() {
+    const done = S.listings.filter(l => l.status === 'paid' || l.status === 'donated');
+    const lost = S.listings.filter(l => l.status === 'compost' || l.status === 'rejected');
+    const kg = done.reduce((a, l) => a + l.qty * KG_PER[unitLbl(l.food)], 0);
+    const pct = done.length + lost.length ? Math.round(100 * done.length / (done.length + lost.length)) : 0;
+    const avgH = done.length ? (done.reduce((a, l) => a + (l.pickedAt - l.createdAt), 0) / done.length).toFixed(1) : '0';
+    const by = {};
+    for (const l of done) { const k = l.status === 'donated' ? 'foodbank' : (buyerById(l.buyerId)?.type === 'restaurant' ? 'restaurant' : buyerById(l.buyerId)?.type === 'processor' ? 'processor' : 'markdown'); by[k] = (by[k] || 0) + l.qty * KG_PER[unitLbl(l.food)]; }
+    const max = Math.max(1, ...Object.values(by));
+    return `<h2 class="title">${t('impTitle')}</h2><p class="sub">${t('impSub')}</p>
+    <div class="stat">
+      <div class="card"><div class="huge" style="font-size:44px">${Math.round(kg)}</div><div class="meta">${t('kg')}</div></div>
+      <div class="card"><div class="huge" style="font-size:44px">${Math.round(kg * CO2_PER_KG)}</div><div class="meta">${t('co2')}</div></div>
+      <div class="card"><div class="huge" style="font-size:44px">${pct}%</div><div class="meta">${t('before')}</div></div>
+      <div class="card"><div class="huge" style="font-size:44px">${avgH}</div><div class="meta">${t('pickupH')}</div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><b>${t('byStep')}</b>
+      ${LADDER.slice(1, 5).map(s => `<div class="barrow"><span>${name(s)}</span><span class="track"><span class="fill" style="display:block;width:${100 * (by[s.id] || 0) / max}%"></span></span><span class="meta">${Math.round(by[s.id] || 0)} kg</span></div>`).join('')}
+    </div>
+    <p class="hint">${t('co2Note')}</p>
+    <button class="btn dark" type="button" onclick="print()">${t('report')}</button>`;
+  },
+};
+
+// ---------- router ----------
+function render() {
+  document.documentElement.lang = S.lang;
+  let [, view, arg] = location.hash.split('/');
+  if (!S.role) view = 'roles';
+  else if (!views[view] || view === 'roles') view = 'home';
+  if ((view === 'new' || view === 'sms') && role().kind !== 'seller') view = 'home';
+  tick();
+  const main = document.getElementById('main');
+  main.innerHTML = `<div class="view">${views[view](arg)}</div>`;
+  document.getElementById('langBtn').textContent = t('lang');
+  const rb = document.getElementById('roleBtn');
+  rb.textContent = S.role ? name(role()) : t('switchRole');
+  rb.hidden = !S.role;
+  const clock = document.getElementById('clock');
+  clock.hidden = !S.role;
+  clock.innerHTML = `<span>${t('clock')}</span><b>+${S.clock} h</b><span class="sp"></span><button class="pill on" type="button" data-act="plus6">${t('plus6')}</button><button class="pill" type="button" data-act="reset">${t('reset')}</button>`;
+  const tabs = document.getElementById('tabs');
+  tabs.hidden = !S.role;
+  if (S.role) {
+    const items = role().kind === 'seller' ? [['home', t('myFood')], ['new', t('newL')], ['sms', t('sms')], ['impact', t('impact')]] : [['home', t('alerts')], ['impact', t('impact')]];
+    tabs.innerHTML = items.map(([h, lbl]) => `<a href="#/${h}" ${h === view ? 'aria-current="page"' : ''}>${lbl}</a>`).join('');
+  }
+  wire(view, arg);
+}
+
+function wire(view, arg) {
+  const $ = s => document.querySelector(s);
+  if (view === 'new') {
+    let g = 'B';
+    const upd = () => {
+      const food = $('#nf').value, h = Number($('#nh').value) || 0, st = ladderStep(h);
+      const p = pricePerUnit(food, g, h);
+      $('#prev').textContent = st.id === 'compost' ? '—' : p ? tk(p) + '/' + FOODS[food].unit : t('free');
+      $('#prevStep').textContent = name(st);
+    };
+    document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { g = b.dataset.g; document.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); upd(); });
+    $('#newForm').oninput = upd; upd();
+    $('#newForm').onsubmit = e => {
+      e.preventDefault();
+      const qty = Number($('#nq').value), h = Number($('#nh').value);
+      if (!(qty > 0 && qty <= 100000)) return $('#nerr').textContent = T[S.lang].smsErr.qty;
+      if (!(h >= 1 && h <= 720)) return $('#nerr').textContent = T[S.lang].smsErr.hours;
+      const l = newListing($('#nf').value, qty, g, h, 'app');
+      toast(t('created')); location.hash = '#/l/' + l.id;
+    };
+  }
+  if (view === 'sms') {
+    const form = $('#smsForm'), input = $('#smsIn');
+    const th = $('#thread'); th.scrollTop = th.scrollHeight;
+    form.onsubmit = e => {
+      e.preventDefault();
+      const text = input.value.trim(); if (!text) return;
+      S.sms.push({ me: true, text });
+      const r = parseSms(text);
+      if (r.ok) {
+        const l = newListing(r.food, r.qty, r.grade, r.hours, 'sms');
+        const p = pricePerUnit(r.food, r.grade, r.hours);
+        S.sms.push({ me: false, text: t('smsOk')({ ...r, food: name(FOODS[r.food]), unit: FOODS[r.food].unit }, l.id, p ? tk(p) + '/' + FOODS[r.food].unit : t('free')) });
+      } else S.sms.push({ me: false, text: T[S.lang].smsErr[r.error] });
+      save(); render(); document.getElementById('smsIn')?.focus();
+    };
+    document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { input.value = b.dataset.ex; input.focus(); });
+    const vb = $('#voiceBtn');
+    if (vb) vb.onclick = () => {
+      const R = window.SpeechRecognition || window.webkitSpeechRecognition, rec = new R();
+      rec.lang = S.lang === 'bn' ? 'bn-BD' : 'en-IN';
+      vb.textContent = t('listening');
+      rec.onresult = ev => { input.value = ev.results[0][0].transcript; };
+      rec.onend = () => { vb.textContent = t('voice'); };
+      rec.start();
+    };
+  }
+  if (view === 'l') {
+    const l = S.listings.find(x => x.id === arg); if (!l) return;
+    const act = $('[data-act=accept]');
+    if (act) act.onclick = () => {
+      tick(); if (l.status !== 'listed') return render();
+      Object.assign(l, { status: 'pickup', buyerId: me().id, price: pricePerUnit(l.food, l.grade, left(l)), code: String(1000 + Math.floor(Math.random() * 9000)), pickedAt: S.clock });
+      save(); toast(t('booked')); render();
+    };
+    const cancel = $('[data-act=cancel]');
+    if (cancel) cancel.onclick = () => { S.listings = S.listings.filter(x => x !== l); save(); location.hash = '#/home'; };
+    const rf = $('#recvForm');
+    if (rf) {
+      rf.onsubmit = e => {
+        e.preventDefault();
+        if ($('#rc').value.trim() !== l.code) return $('#rerr').textContent = t('wrongCode');
+        // Use-by passed while in transit: never sold.
+        if (left(l) <= 0) { l.status = 'compost'; save(); return render(); }
+        l.status = l.price > 0 ? 'paid' : 'donated'; save(); toast(t('paidT')); render();
+      };
+      $('[data-act=reject]').onclick = () => { l.status = 'rejected'; l.reason = $('#rr').value; save(); toast(t('rejT')); render(); };
+    }
+  }
+}
+
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-role]');
+  if (r) { S.role = r.dataset.role; save(); location.hash = '#/home'; render(); return; }
+  const a = e.target.closest('[data-act]');
+  if (a?.dataset.act === 'plus6') { S.clock += 6; tick(); save(); toast(t('moved')); render(); }
+  if (a?.dataset.act === 'reset') { const { lang, role } = S; S = seed(); S.lang = lang; S.role = role; save(); toast(t('resetT')); render(); }
+});
+document.getElementById('langBtn').onclick = () => { S.lang = S.lang === 'en' ? 'bn' : 'en'; save(); render(); };
+document.getElementById('roleBtn').onclick = e => { e.preventDefault(); S.role = null; save(); history.replaceState(null, '', '#/'); render(); };
+addEventListener('hashchange', () => { render(); document.getElementById('main').focus({ preventScroll: true }); scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>
